@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Filter, X, Search, MapPin, Star, Clock, DollarSign } from 'lucide-react'
+import { Filter, X, Search, MapPin, Clock, DollarSign } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 const filterCategories = [
@@ -27,13 +27,6 @@ const filterBudget = [
   { id: 'budget', name: 'Budget (Under ₹5,000)' },
   { id: 'mid-range', name: 'Mid-range (₹5,000-15,000)' },
   { id: 'luxury', name: 'Luxury (₹15,000+)' }
-]
-
-const filterRating = [
-  { id: 'all', name: 'Any Rating' },
-  { id: '4.5+', name: '4.5+ Stars' },
-  { id: '4.0+', name: '4.0+ Stars' },
-  { id: '3.5+', name: '3.5+ Stars' }
 ]
 
 const filterDistance = [
@@ -174,25 +167,6 @@ export function DestinationsFilters() {
             </select>
           </div>
 
-          {/* Rating Filter */}
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-2">
-              <Star className="inline h-4 w-4 mr-1" />
-              Rating
-            </label>
-            <select
-              value={filters.rating}
-              onChange={(e) => handleFilterChange('rating', e.target.value)}
-              className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            >
-              {filterRating.map((rating) => (
-                <option key={rating.id} value={rating.id}>
-                  {rating.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {/* Distance Filter */}
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-2">
@@ -229,8 +203,6 @@ export function DestinationsFilters() {
                     return filterDuration.find(d => d.id === value)?.name
                   case 'budget':
                     return filterBudget.find(b => b.id === value)?.name
-                  case 'rating':
-                    return filterRating.find(r => r.id === value)?.name
                   case 'distance':
                     return filterDistance.find(d => d.id === value)?.name
                   default:

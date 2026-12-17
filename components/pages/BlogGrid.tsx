@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { Calendar, User, Clock, Heart, Share2, Tag, Eye, BookOpen } from 'lucide-react'
+import { Calendar, User, Clock, Tag, BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 const blogPosts = [
@@ -19,8 +19,6 @@ const blogPosts = [
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Nature',
     tags: ['Waterfalls', 'Adventure', 'Photography', 'Nature'],
-    likes: 124,
-    views: 1250,
     isLiked: false,
     isFeatured: false,
     isPublished: true
@@ -37,8 +35,6 @@ const blogPosts = [
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Culture',
     tags: ['Tribal Culture', 'Art', 'Heritage', 'Traditions'],
-    likes: 89,
-    views: 980,
     isLiked: true,
     isFeatured: false,
     isPublished: true
@@ -55,8 +51,6 @@ const blogPosts = [
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Wildlife',
     tags: ['Photography', 'Wildlife', 'Safari', 'Nature'],
-    likes: 156,
-    views: 1450,
     isLiked: false,
     isFeatured: false,
     isPublished: true
@@ -73,8 +67,6 @@ const blogPosts = [
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Sustainability',
     tags: ['Eco-tourism', 'Conservation', 'Community', 'Environment'],
-    likes: 203,
-    views: 2100,
     isLiked: true,
     isFeatured: false,
     isPublished: true
@@ -91,8 +83,6 @@ const blogPosts = [
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Food',
     tags: ['Cuisine', 'Food', 'Culture', 'Local'],
-    likes: 78,
-    views: 650,
     isLiked: false,
     isFeatured: false,
     isPublished: true
@@ -109,8 +99,6 @@ const blogPosts = [
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Adventure',
     tags: ['Adventure', 'Sports', 'Trekking', 'Rock Climbing'],
-    likes: 92,
-    views: 890,
     isLiked: false,
     isFeatured: false,
     isPublished: true
@@ -131,7 +119,7 @@ export function BlogGrid() {
     blogPosts.filter(post => post.isLiked).map(post => post.id)
   )
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [sortBy, setSortBy] = useState<'date' | 'popularity' | 'title'>('date')
+  const [sortBy, setSortBy] = useState<'date' | 'title'>('date')
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
 
   const toggleLike = (id: number) => {
@@ -150,8 +138,6 @@ export function BlogGrid() {
     switch (sortBy) {
       case 'title':
         return a.title.localeCompare(b.title)
-      case 'popularity':
-        return b.views - a.views
       default:
         return new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
     }
@@ -205,7 +191,6 @@ export function BlogGrid() {
             className="px-3 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
           >
             <option value="date">Latest First</option>
-            <option value="popularity">Most Popular</option>
             <option value="title">Title A-Z</option>
           </select>
         </div>
@@ -253,19 +238,6 @@ export function BlogGrid() {
                 </span>
               </div>
 
-              {/* Favorite Button */}
-              <button
-                onClick={() => toggleLike(post.id)}
-                className="absolute bottom-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors"
-              >
-                <Heart 
-                  className={`h-4 w-4 ${
-                    likedPosts.includes(post.id) 
-                      ? 'text-red-500 fill-current' 
-                      : 'text-neutral-400'
-                  }`} 
-                />
-              </button>
             </div>
 
             {/* Content */}
@@ -312,28 +284,12 @@ export function BlogGrid() {
                 </div>
               </div>
 
-              {/* Stats */}
-              <div className="flex items-center justify-between text-sm text-neutral-500 mb-4">
-                <div className="flex items-center space-x-4">
-                  <span className="flex items-center space-x-1">
-                    <Heart 
-                      className={`h-3 w-3 ${
-                        likedPosts.includes(post.id) 
-                          ? 'text-red-500 fill-current' 
-                          : ''
-                      }`} 
-                    />
-                    <span>{post.likes}</span>
-                  </span>
-                  <span className="flex items-center space-x-1">
-                    <Eye className="h-3 w-3" />
-                    <span>{post.views}</span>
-                  </span>
-                  <span className="flex items-center space-x-1">
-                    <Calendar className="h-3 w-3" />
-                    <span>{new Date(post.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>
-                  </span>
-                </div>
+              {/* Date */}
+              <div className="flex items-center text-sm text-neutral-500 mb-4">
+                <span className="flex items-center space-x-1">
+                  <Calendar className="h-3 w-3" />
+                  <span>{new Date(post.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>
+                </span>
               </div>
 
               {/* Actions */}
@@ -344,22 +300,10 @@ export function BlogGrid() {
                     Read More
                   </Button>
                 </Link>
-                <div className="flex space-x-2">
-                  <button className="p-2 text-neutral-400 hover:text-primary-600 transition-colors">
-                    <Share2 className="h-4 w-4" />
-                  </button>
-                </div>
               </div>
             </div>
           </article>
         ))}
-      </div>
-
-      {/* Load More */}
-      <div className="text-center mt-12">
-        <Button variant="outline" size="lg">
-          Load More Stories
-        </Button>
       </div>
     </div>
   )

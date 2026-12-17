@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { Calendar, User, Clock, ArrowRight, Heart, Share2, Tag } from 'lucide-react'
+import { Calendar, User, Clock, ArrowRight, Tag } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 import { blogPosts } from '@/lib/data/blog'
@@ -22,28 +22,16 @@ const formatDate = (dateString: string) => {
 
 
 const categories = [
-  { id: 'all', name: 'All Stories', count: 24 },
-  { id: 'nature', name: 'Nature', count: 8 },
-  { id: 'culture', name: 'Culture', count: 6 },
-  { id: 'wildlife', name: 'Wildlife', count: 5 },
-  { id: 'sustainability', name: 'Sustainability', count: 5 }
+  { id: 'all', name: 'All Stories' },
+  { id: 'nature', name: 'Nature' },
+  { id: 'culture', name: 'Culture' },
+  { id: 'wildlife', name: 'Wildlife' },
+  { id: 'sustainability', name: 'Sustainability' }
 ]
 
 export function LatestStories() {
   const t = useTranslations('blog')
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [likedPosts, setLikedPosts] = useState<number[]>(
-    blogPosts.filter(post => post.isLiked).map(post => post.id)
-  )
-
-  const toggleLike = (id: number) => {
-    setLikedPosts(prev => 
-      prev.includes(id) 
-        ? prev.filter(postId => postId !== id)
-        : [...prev, id]
-    )
-  }
-
   const filteredPosts = selectedCategory === 'all' 
     ? blogPosts 
     : blogPosts.filter(post => post.category.toLowerCase() === selectedCategory)
@@ -76,7 +64,7 @@ export function LatestStories() {
                   : 'bg-white text-neutral-700 hover:bg-primary-50 hover:text-primary-600'
               }`}
             >
-              {category.name} ({category.count})
+              {category.name}
             </button>
           ))}
         </div>
@@ -98,7 +86,7 @@ export function LatestStories() {
                   
                   {/* Featured Badge */}
                   <div className="absolute top-4 left-4">
-                    <span className="bg-secondary-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                    <span className="bg-secondary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
                       {t('featuredStory')}
                     </span>
                   </div>
@@ -153,26 +141,7 @@ export function LatestStories() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4">
-                      <button
-                        onClick={() => toggleLike(featuredPost.id)}
-                        className="flex items-center space-x-1 text-sm text-neutral-500 hover:text-red-500 transition-colors"
-                      >
-                        <Heart 
-                          className={`h-4 w-4 ${
-                            likedPosts.includes(featuredPost.id) 
-                              ? 'text-red-500 fill-current' 
-                              : ''
-                          }`} 
-                        />
-                        <span>{featuredPost.likes}</span>
-                      </button>
-                      <button className="flex items-center space-x-1 text-sm text-neutral-500 hover:text-primary-600 transition-colors">
-                        <Share2 className="h-4 w-4" />
-                        <span>Share</span>
-                      </button>
-                    </div>
+                  <div className="flex items-center justify-end">
                     <Link href={`/blog/${featuredPost.id}`}>
                       <Button className="group">
                         {t('readMore')}
@@ -211,19 +180,6 @@ export function LatestStories() {
                   </span>
                 </div>
 
-                {/* Favorite Button */}
-                <button
-                  onClick={() => toggleLike(post.id)}
-                  className="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors"
-                >
-                  <Heart 
-                    className={`h-4 w-4 ${
-                      likedPosts.includes(post.id) 
-                        ? 'text-red-500 fill-current' 
-                        : 'text-neutral-400'
-                    }`} 
-                  />
-                </button>
               </div>
 
               {/* Content */}
@@ -270,25 +226,7 @@ export function LatestStories() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-4">
-                    <button
-                      onClick={() => toggleLike(post.id)}
-                      className="flex items-center space-x-1 text-sm text-neutral-500 hover:text-red-500 transition-colors"
-                    >
-                      <Heart 
-                        className={`h-4 w-4 ${
-                          likedPosts.includes(post.id) 
-                            ? 'text-red-500 fill-current' 
-                            : ''
-                        }`} 
-                      />
-                      <span>{post.likes}</span>
-                    </button>
-                    <button className="text-sm text-neutral-500 hover:text-primary-600 transition-colors">
-                      <Share2 className="h-4 w-4" />
-                    </button>
-                  </div>
+                <div className="flex items-center justify-end">
                   <Link href={`/blog/${post.id}`}>
                     <Button size="sm" variant="outline" className="group">
                       {t('readMore')}

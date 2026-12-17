@@ -1,25 +1,16 @@
-import { CheckCircle, Clock, Shield, Headphones, Star, Users, MapPin, Calendar } from 'lucide-react'
+import { CheckCircle, Shield, Users, MapPin, Calendar } from 'lucide-react'
+import Link from '@/components/ui/Link'
 
 const benefits = [
   {
     icon: CheckCircle,
-    title: 'Verified Bookings',
-    description: 'All our partners are verified and trusted for quality service'
+    title: 'Booking Requests',
+    description: 'Send your booking request and our team will reply by email'
   },
   {
     icon: Shield,
-    title: 'Secure Payments',
-    description: 'Your payment information is protected with bank-level security'
-  },
-  {
-    icon: Headphones,
-    title: '24/7 Support',
-    description: 'Our team is available round the clock to assist you'
-  },
-  {
-    icon: Star,
-    title: 'Best Price Guarantee',
-    description: 'We offer the best rates with no hidden charges'
+    title: 'Your Details',
+    description: 'We use your details only to respond to your booking request'
   }
 ]
 
@@ -28,8 +19,6 @@ const popularPackages = [
     name: 'Jharkhand Nature Trail',
     duration: '5 Days',
     price: '₹15,000',
-    rating: 4.8,
-    reviews: 124,
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     highlights: ['Netarhat Hill Station', 'Betalghat Waterfall', 'Wildlife Safari']
   },
@@ -37,8 +26,6 @@ const popularPackages = [
     name: 'Cultural Heritage Tour',
     duration: '7 Days',
     price: '₹22,000',
-    rating: 4.6,
-    reviews: 89,
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     highlights: ['Deoghar Temples', 'Artisan Workshops', 'Cultural Performances']
   },
@@ -46,8 +33,6 @@ const popularPackages = [
     name: 'Adventure Expedition',
     duration: '4 Days',
     price: '₹18,500',
-    rating: 4.9,
-    reviews: 156,
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     highlights: ['Rock Climbing', 'Trekking', 'Wildlife Safari', 'Camping']
   }
@@ -136,13 +121,6 @@ export function BookingInfo() {
               <div className="flex-1">
                 <h3 className="font-semibold text-neutral-900">{pkg.name}</h3>
                 <p className="text-sm text-neutral-600">{pkg.duration}</p>
-                <div className="flex items-center space-x-2 mt-1">
-                  <div className="flex items-center space-x-1">
-                    <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                    <span className="text-xs text-neutral-600">{pkg.rating}</span>
-                    <span className="text-xs text-neutral-500">({pkg.reviews})</span>
-                  </div>
-                </div>
               </div>
               <div className="text-right">
                 <div className="font-bold text-primary-600">{pkg.price}</div>
@@ -161,23 +139,9 @@ export function BookingInfo() {
           Contact us for personalized assistance.
         </p>
         
-        <div className="space-y-3">
-          <div className="flex items-center space-x-3">
-            <Clock className="h-5 w-5 text-primary-600" />
-            <div>
-              <div className="font-medium text-neutral-900">Booking Hours</div>
-              <div className="text-sm text-neutral-600">Mon-Fri: 9AM-6PM | Sat: 9AM-4PM</div>
-            </div>
-          </div>
-          
-          <div className="flex items-center space-x-3">
-            <Headphones className="h-5 w-5 text-primary-600" />
-            <div>
-              <div className="font-medium text-neutral-900">24/7 Support</div>
-              <div className="text-sm text-neutral-600">+91 123 456 7890</div>
-            </div>
-          </div>
-        </div>
+        <Link href="/contact" className="btn-primary">
+          Contact Us
+        </Link>
       </div>
 
       {/* Terms & Conditions */}

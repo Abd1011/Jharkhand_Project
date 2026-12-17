@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from '@/components/ui/Link'
-import { MapPin, Navigation, Filter, Layers, Search } from 'lucide-react'
+import { MapPin, Search } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 import { getDestinationByName, type Destination } from '@/lib/data/destinations'
@@ -24,11 +24,11 @@ const featuredLocations = featuredLocationNames
   }))
 
 const mapCategories = [
-  { id: 'all', name: 'All', count: 45, color: 'bg-primary-500' },
-  { id: 'natural', name: 'Natural Sites', count: 18, color: 'bg-green-500' },
-  { id: 'cultural', name: 'Cultural Heritage', count: 12, color: 'bg-orange-500' },
-  { id: 'wildlife', name: 'Wildlife', count: 8, color: 'bg-yellow-500' },
-  { id: 'adventure', name: 'Adventure', count: 7, color: 'bg-red-500' }
+  { id: 'all', name: 'All', color: 'bg-primary-500' },
+  { id: 'natural', name: 'Natural Sites', color: 'bg-green-500' },
+  { id: 'cultural', name: 'Cultural Heritage', color: 'bg-orange-500' },
+  { id: 'wildlife', name: 'Wildlife', color: 'bg-yellow-500' },
+  { id: 'adventure', name: 'Adventure', color: 'bg-red-500' }
 ]
 
 
@@ -45,11 +45,14 @@ export function InteractiveMap() {
     }
   }
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [showFilters, setShowFilters] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
 
-  const filteredLocations = selectedCategory === 'all' 
-    ? featuredLocations 
-    : featuredLocations.filter(location => location.category === selectedCategory)
+  const query = searchQuery.trim().toLowerCase()
+  const filteredLocations = featuredLocations.filter((location) => {
+    const matchesCategory = selectedCategory === 'all' || location.category === selectedCategory
+    const matchesQuery = !query || [location.name, location.type, location.description].some((value) => value.toLowerCase().includes(query))
+    return matchesCategory && matchesQuery
+  })
 
   return (
     <section className="section-padding bg-neutral-50">
@@ -74,6 +77,8 @@ export function InteractiveMap() {
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-neutral-400" />
                   <input
                     type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search destinations..."
                     className="w-full pl-10 pr-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                   />
@@ -98,27 +103,11 @@ export function InteractiveMap() {
                         <div className={`w-3 h-3 rounded-full ${category.color}`} />
                         <span className="font-medium">{categoryLabel(category.id, category.name)}</span>
                       </div>
-                      <span className="text-sm text-neutral-500">{category.count}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Quick Actions */}
-              <div className="space-y-3">
-                <Button className="w-full" variant="outline">
-                  <Navigation className="mr-2 h-4 w-4" />
-                  Get Directions
-                </Button>
-                <Button className="w-full" variant="outline">
-                  <Layers className="mr-2 h-4 w-4" />
-                  Satellite View
-                </Button>
-                <Button className="w-full" variant="outline">
-                  <Filter className="mr-2 h-4 w-4" />
-                  More Filters
-                </Button>
-              </div>
             </div>
           </div>
 
@@ -163,10 +152,6 @@ export function InteractiveMap() {
                           <h4 className="font-semibold text-neutral-900 group-hover:text-primary-600 transition-colors">
                             {location.name}
                           </h4>
-                          <div className="flex items-center space-x-1">
-                            <span className="text-yellow-500">★</span>
-                            <span className="text-sm text-neutral-600">{location.rating}</span>
-                          </div>
                         </div>
                         <p className="text-sm text-neutral-600 mb-2">{location.type}</p>
                         <p className="text-xs text-neutral-500 mb-2">{location.distance}</p>

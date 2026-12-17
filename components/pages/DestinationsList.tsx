@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { MapPin, Star, Clock, Users, Heart, ArrowRight } from 'lucide-react'
+import { MapPin, Clock, Users, Heart, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { getDestinationByName, type Destination } from '@/lib/data/destinations'
 
@@ -63,7 +63,7 @@ export function DestinationsList() {
                 />
                 {destination.isPopular && (
                   <div className="absolute top-1 left-1">
-                    <span className="bg-secondary-500 text-white text-xs px-2 py-1 rounded-full">
+                    <span className="bg-secondary-600 text-white text-xs px-2 py-1 rounded-full">
                       Popular
                     </span>
                   </div>
@@ -98,12 +98,7 @@ export function DestinationsList() {
                 </p>
 
                 {/* Meta Info */}
-                <div className="flex items-center justify-between text-xs text-neutral-500 mb-3">
-                  <div className="flex items-center space-x-1">
-                    <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                    <span>{destination.rating}</span>
-                    <span>({destination.reviews})</span>
-                  </div>
+                <div className="flex items-center justify-end text-xs text-neutral-500 mb-3">
                   <div className="flex items-center space-x-1">
                     <MapPin className="h-3 w-3" />
                     <span>{destination.distance}</span>
@@ -139,13 +134,6 @@ export function DestinationsList() {
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Load More */}
-      <div className="text-center pt-4">
-        <Button variant="outline" size="sm">
-          Load More Destinations
-        </Button>
       </div>
     </div>
   )

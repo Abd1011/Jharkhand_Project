@@ -221,7 +221,7 @@ export function BookingForm() {
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
               step <= currentStep 
                 ? 'bg-primary-500 text-white' 
-                : 'bg-neutral-200 text-neutral-500'
+                : 'bg-neutral-200 text-neutral-700'
             }`}>
               {step}
             </div>

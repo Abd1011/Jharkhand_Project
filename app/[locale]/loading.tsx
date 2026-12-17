@@ -1,7 +1,7 @@
 export default function Loading() {
   return (
     <div className="min-h-screen bg-neutral-50" role="status" aria-live="polite" aria-label="Loading">
-      <div className="container-custom py-16 space-y-8 animate-pulse">
+      <div className="container-custom px-4 sm:px-6 lg:px-8 py-16 space-y-8 animate-pulse">
         {/* Page heading */}
         <div className="text-center space-y-4">
           <div className="h-10 w-2/3 max-w-lg mx-auto bg-neutral-200 rounded-lg" />

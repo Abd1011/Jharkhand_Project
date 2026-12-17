@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { MapPin, Star, Clock, Users, Heart, ArrowRight, Filter } from 'lucide-react'
+import { MapPin, Clock, Users, Heart, ArrowRight, Filter } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 const destinations = [
@@ -12,8 +12,6 @@ const destinations = [
     name: 'Netarhat',
     category: 'Hill Station',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    rating: 4.8,
-    reviews: 124,
     duration: '2-3 days',
     groupSize: '2-6 people',
     price: '₹8,500',
@@ -28,8 +26,6 @@ const destinations = [
     name: 'Betalghat Waterfall',
     category: 'Waterfall',
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    rating: 4.6,
-    reviews: 89,
     duration: '1 day',
     groupSize: '1-4 people',
     price: '₹3,200',
@@ -44,8 +40,6 @@ const destinations = [
     name: 'Hazaribagh National Park',
     category: 'Wildlife',
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    rating: 4.7,
-    reviews: 156,
     duration: '2-4 days',
     groupSize: '2-8 people',
     price: '₹12,000',
@@ -60,8 +54,6 @@ const destinations = [
     name: 'Jagannath Temple',
     category: 'Temple',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    rating: 4.5,
-    reviews: 203,
     duration: 'Half day',
     groupSize: '1-10 people',
     price: 'Free',
@@ -76,8 +68,6 @@ const destinations = [
     name: 'Dassam Falls',
     category: 'Waterfall',
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    rating: 4.4,
-    reviews: 78,
     duration: 'Half day',
     groupSize: '1-6 people',
     price: '₹1,500',
@@ -92,8 +82,6 @@ const destinations = [
     name: 'Palamau Tiger Reserve',
     category: 'Wildlife',
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    rating: 4.6,
-    reviews: 92,
     duration: '3-5 days',
     groupSize: '2-6 people',
     price: '₹15,000',
@@ -108,8 +96,6 @@ const destinations = [
     name: 'Patratu Valley',
     category: 'Valley',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    rating: 4.3,
-    reviews: 67,
     duration: '1-2 days',
     groupSize: '2-8 people',
     price: '₹4,500',
@@ -124,8 +110,6 @@ const destinations = [
     name: 'Deoghar',
     category: 'Temple City',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    rating: 4.7,
-    reviews: 189,
     duration: '2-3 days',
     groupSize: '1-15 people',
     price: '₹6,000',
@@ -154,8 +138,6 @@ export function DestinationsGrid() {
 
   const sortedDestinations = [...destinations].sort((a, b) => {
     switch (sortBy) {
-      case 'rating':
-        return b.rating - a.rating
       case 'price':
         return a.price === 'Free' ? -1 : b.price === 'Free' ? 1 : 
                parseInt(a.price.replace(/[₹,]/g, '')) - parseInt(b.price.replace(/[₹,]/g, ''))
@@ -214,7 +196,6 @@ export function DestinationsGrid() {
             className="px-3 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
           >
             <option value="popular">Most Popular</option>
-            <option value="rating">Highest Rated</option>
             <option value="price">Price: Low to High</option>
             <option value="name">Name A-Z</option>
           </select>
@@ -252,7 +233,7 @@ export function DestinationsGrid() {
               {/* Popular Badge */}
               {destination.isPopular && (
                 <div className="absolute top-4 left-4">
-                  <span className="bg-secondary-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                  <span className="bg-secondary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
                     Popular
                   </span>
                 </div>
@@ -279,12 +260,6 @@ export function DestinationsGrid() {
                 />
               </button>
 
-              {/* Rating */}
-              <div className="absolute bottom-4 left-4 flex items-center space-x-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
-                <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                <span className="text-sm font-medium">{destination.rating}</span>
-                <span className="text-xs text-neutral-500">({destination.reviews})</span>
-              </div>
             </div>
 
             {/* Content */}
@@ -345,13 +320,6 @@ export function DestinationsGrid() {
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Load More */}
-      <div className="text-center mt-12">
-        <Button variant="outline" size="lg">
-          Load More Destinations
-        </Button>
       </div>
     </div>
   )

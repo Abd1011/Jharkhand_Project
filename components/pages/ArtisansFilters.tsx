@@ -1,25 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { Filter, X, Search, MapPin, Star, Clock, DollarSign, Award } from 'lucide-react'
+import { Filter, X, Search, MapPin, DollarSign } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 const filterCategories = [
-  { id: 'all', name: 'All Crafts', count: 24 },
-  { id: 'wood', name: 'Wood Carving', count: 6 },
-  { id: 'textile', name: 'Handloom & Textiles', count: 8 },
-  { id: 'metal', name: 'Metal Work', count: 4 },
-  { id: 'pottery', name: 'Pottery', count: 3 },
-  { id: 'bamboo', name: 'Bamboo Craft', count: 2 },
-  { id: 'jewelry', name: 'Jewelry', count: 1 }
-]
-
-const filterExperience = [
-  { id: 'all', name: 'Any Experience' },
-  { id: '5+', name: '5+ Years' },
-  { id: '10+', name: '10+ Years' },
-  { id: '15+', name: '15+ Years' },
-  { id: '20+', name: '20+ Years' }
+  { id: 'all', name: 'All Crafts' },
+  { id: 'wood', name: 'Wood Carving' },
+  { id: 'textile', name: 'Handloom & Textiles' },
+  { id: 'metal', name: 'Metal Work' },
+  { id: 'pottery', name: 'Pottery' },
+  { id: 'bamboo', name: 'Bamboo Craft' },
+  { id: 'jewelry', name: 'Jewelry' }
 ]
 
 const filterPrice = [
@@ -28,13 +20,6 @@ const filterPrice = [
   { id: '500-2000', name: '₹500 - ₹2,000' },
   { id: '2000-5000', name: '₹2,000 - ₹5,000' },
   { id: '5000+', name: '₹5,000+' }
-]
-
-const filterRating = [
-  { id: 'all', name: 'Any Rating' },
-  { id: '4.5+', name: '4.5+ Stars' },
-  { id: '4.0+', name: '4.0+ Stars' },
-  { id: '3.5+', name: '3.5+ Stars' }
 ]
 
 const filterLocation = [
@@ -47,22 +32,12 @@ const filterLocation = [
   { id: 'deoghar', name: 'Deoghar' }
 ]
 
-const filterStatus = [
-  { id: 'all', name: 'All Status' },
-  { id: 'online', name: 'Online Now' },
-  { id: 'verified', name: 'Verified Only' },
-  { id: 'available', name: 'Available' }
-]
-
 export function ArtisansFilters() {
   const [isExpanded, setIsExpanded] = useState(false)
   const [filters, setFilters] = useState({
     category: 'all',
-    experience: 'all',
     price: 'all',
-    rating: 'all',
-    location: 'all',
-    status: 'all'
+    location: 'all'
   })
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -76,11 +51,8 @@ export function ArtisansFilters() {
   const clearAllFilters = () => {
     setFilters({
       category: 'all',
-      experience: 'all',
       price: 'all',
-      rating: 'all',
-      location: 'all',
-      status: 'all'
+      location: 'all'
     })
     setSearchQuery('')
   }
@@ -115,7 +87,7 @@ export function ArtisansFilters() {
                 : 'bg-neutral-100 text-neutral-700 hover:bg-primary-50 hover:text-primary-600'
             }`}
           >
-            {category.name} ({category.count})
+            {category.name}
           </button>
         ))}
       </div>
@@ -149,25 +121,6 @@ export function ArtisansFilters() {
       {/* Advanced Filters */}
       {isExpanded && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 bg-neutral-50 rounded-lg">
-          {/* Experience Filter */}
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-2">
-              <Clock className="inline h-4 w-4 mr-1" />
-              Experience
-            </label>
-            <select
-              value={filters.experience}
-              onChange={(e) => handleFilterChange('experience', e.target.value)}
-              className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            >
-              {filterExperience.map((experience) => (
-                <option key={experience.id} value={experience.id}>
-                  {experience.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {/* Price Filter */}
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-2">
@@ -182,25 +135,6 @@ export function ArtisansFilters() {
               {filterPrice.map((price) => (
                 <option key={price.id} value={price.id}>
                   {price.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Rating Filter */}
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-2">
-              <Star className="inline h-4 w-4 mr-1" />
-              Rating
-            </label>
-            <select
-              value={filters.rating}
-              onChange={(e) => handleFilterChange('rating', e.target.value)}
-              className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            >
-              {filterRating.map((rating) => (
-                <option key={rating.id} value={rating.id}>
-                  {rating.name}
                 </option>
               ))}
             </select>
@@ -225,24 +159,6 @@ export function ArtisansFilters() {
             </select>
           </div>
 
-          {/* Status Filter */}
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-2">
-              <Award className="inline h-4 w-4 mr-1" />
-              Status
-            </label>
-            <select
-              value={filters.status}
-              onChange={(e) => handleFilterChange('status', e.target.value)}
-              className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            >
-              {filterStatus.map((status) => (
-                <option key={status.id} value={status.id}>
-                  {status.name}
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
       )}
 
@@ -257,16 +173,10 @@ export function ArtisansFilters() {
                 switch (key) {
                   case 'category':
                     return filterCategories.find(c => c.id === value)?.name
-                  case 'experience':
-                    return filterExperience.find(e => e.id === value)?.name
                   case 'price':
                     return filterPrice.find(p => p.id === value)?.name
-                  case 'rating':
-                    return filterRating.find(r => r.id === value)?.name
                   case 'location':
                     return filterLocation.find(l => l.id === value)?.name
-                  case 'status':
-                    return filterStatus.find(s => s.id === value)?.name
                   default:
                     return value
                 }

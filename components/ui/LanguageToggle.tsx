@@ -34,13 +34,13 @@ export function LanguageToggle() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200',
+          'flex items-center space-x-1.5 px-2.5 py-2 rounded-full text-sm font-medium transition-colors duration-200',
           'text-neutral-700 hover:text-primary-600 hover:bg-neutral-50'
         )}
       >
         <Globe className="h-4 w-4" />
         <span>{selectedLang.flag}</span>
-        <span className="hidden sm:inline">{selectedLang.name}</span>
+        <span className="hidden 2xl:inline">{selectedLang.name}</span>
         <ChevronDown className="h-3 w-3" />
       </button>
 

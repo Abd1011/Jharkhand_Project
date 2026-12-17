@@ -1,13 +1,12 @@
 import { unstable_setRequestLocale } from 'next-intl/server'
 import { ArtisansGrid } from '@/components/pages/ArtisansGrid'
-import { ArtisansFilters } from '@/components/pages/ArtisansFilters'
 
 export default function ArtisansPage({ params: { locale } }: { params: { locale: string } }) {
   unstable_setRequestLocale(locale)
 
   return (
     <div className="min-h-screen pt-16 lg:pt-20">
-      <div className="container-custom py-8">
+      <div className="container-custom px-4 sm:px-6 lg:px-8 py-8">
         {/* Page Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 mb-6">
@@ -18,9 +17,6 @@ export default function ArtisansPage({ params: { locale } }: { params: { locale:
             Connect directly with artisans, learn their techniques, and support local communities.
           </p>
         </div>
-
-        {/* Filters */}
-        <ArtisansFilters />
 
         {/* Artisans Grid */}
         <ArtisansGrid />

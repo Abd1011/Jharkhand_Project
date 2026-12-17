@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { MapPin, Navigation, Layers, Filter, Search, ZoomIn, ZoomOut } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import Link from '@/components/ui/Link'
 import { getDestinationByName, type Destination } from '@/lib/data/destinations'
 
 const mapDestinationNames = [
@@ -25,17 +26,16 @@ const mapDestinations = mapDestinationNames
 
 
 const mapCategories = [
-  { id: 'all', name: 'All', count: 45, color: 'bg-primary-500' },
-  { id: 'natural', name: 'Natural', count: 18, color: 'bg-green-500' },
-  { id: 'cultural', name: 'Cultural', count: 12, color: 'bg-orange-500' },
-  { id: 'wildlife', name: 'Wildlife', count: 8, color: 'bg-yellow-500' },
-  { id: 'adventure', name: 'Adventure', count: 7, color: 'bg-red-500' }
+  { id: 'all', name: 'All', color: 'bg-primary-500' },
+  { id: 'natural', name: 'Natural', color: 'bg-green-500' },
+  { id: 'cultural', name: 'Cultural', color: 'bg-orange-500' },
+  { id: 'wildlife', name: 'Wildlife', color: 'bg-yellow-500' },
+  { id: 'adventure', name: 'Adventure', color: 'bg-red-500' }
 ]
 
 export function ExploreMap() {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [selectedDestination, setSelectedDestination] = useState<typeof mapDestinations[0] | null>(null)
-  const [mapView, setMapView] = useState<'satellite' | 'terrain'>('terrain')
 
   const filteredDestinations = selectedCategory === 'all' 
     ? mapDestinations 
@@ -51,42 +51,6 @@ export function ExploreMap() {
           <p className="text-neutral-500 mb-4">Map integration coming soon</p>
           <div className="text-sm text-neutral-400">
             {filteredDestinations.length} locations found
-          </div>
-        </div>
-      </div>
-
-      {/* Map Controls */}
-      <div className="absolute top-4 left-4 z-10">
-        <div className="bg-white/90 backdrop-blur-sm rounded-lg p-2 shadow-lg">
-          <div className="flex space-x-2">
-            <Button
-              size="sm"
-              variant={mapView === 'terrain' ? 'default' : 'outline'}
-              onClick={() => setMapView('terrain')}
-            >
-              Terrain
-            </Button>
-            <Button
-              size="sm"
-              variant={mapView === 'satellite' ? 'default' : 'outline'}
-              onClick={() => setMapView('satellite')}
-            >
-              Satellite
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Zoom Controls */}
-      <div className="absolute top-4 right-4 z-10">
-        <div className="bg-white/90 backdrop-blur-sm rounded-lg p-1 shadow-lg">
-          <div className="flex flex-col space-y-1">
-            <Button size="sm" variant="outline" className="p-2">
-              <ZoomIn className="h-4 w-4" />
-            </Button>
-            <Button size="sm" variant="outline" className="p-2">
-              <ZoomOut className="h-4 w-4" />
-            </Button>
           </div>
         </div>
       </div>
@@ -107,7 +71,6 @@ export function ExploreMap() {
               >
                 <div className={`w-3 h-3 rounded-full ${category.color}`} />
                 <span>{category.name}</span>
-                <span className="text-xs opacity-75">({category.count})</span>
               </button>
             ))}
           </div>
@@ -168,21 +131,14 @@ export function ExploreMap() {
             </p>
             
             <div className="flex items-center justify-between text-sm text-neutral-500 mb-3">
-              <div className="flex items-center space-x-1">
-                <span>★</span>
-                <span>{selectedDestination.rating}</span>
-              </div>
               <span>{selectedDestination.distance}</span>
             </div>
             
-            <div className="flex space-x-2">
-              <Button size="sm" className="flex-1">
+            <Link href={`/destinations/${selectedDestination.id}`} className="block">
+              <Button size="sm" className="w-full">
                 View Details
               </Button>
-              <Button size="sm" variant="outline">
-                <Navigation className="h-4 w-4" />
-              </Button>
-            </div>
+            </Link>
           </div>
         </div>
       )}

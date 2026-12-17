@@ -7,7 +7,7 @@ export default function ItinerariesPage({ params: { locale } }: { params: { loca
 
   return (
     <div className="min-h-screen pt-16 lg:pt-20">
-      <div className="container-custom py-8">
+      <div className="container-custom px-4 sm:px-6 lg:px-8 py-8">
         {/* Page Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 mb-6">

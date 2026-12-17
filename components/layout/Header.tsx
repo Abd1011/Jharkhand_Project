@@ -45,32 +45,32 @@ export function Header() {
       }`}
     >
       <div className="container-custom px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between gap-4 h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="group flex items-center space-x-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-50 to-beige-50 ring-1 ring-primary-100 transition-transform duration-300 group-hover:scale-105">
-              <Logo className="h-7 w-7 lg:h-8 lg:w-8" />
+          <Link href="/" className="group flex shrink-0 items-center space-x-2.5">
+            <span className="flex h-9 w-9 xl:h-10 xl:w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-50 to-beige-50 ring-1 ring-primary-100 transition-transform duration-300 group-hover:scale-105">
+              <Logo className="h-6 w-6 xl:h-8 xl:w-8" />
             </span>
-            <span className="text-xl lg:text-2xl font-display font-bold tracking-tight text-primary-800">
+            <span className="whitespace-nowrap font-display text-lg xl:text-xl 2xl:text-2xl font-bold tracking-tight text-primary-800">
               Jharkhand <span className="text-secondary-600">Tourism</span>
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden xl:flex items-center space-x-0.5">
             {navigation.map((item) => {
               const isActive = pathname === item.href
               return (
                 <Link
                   key={item.key}
                   href={item.href}
-                  className={`relative flex items-center space-x-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                  className={`relative flex items-center space-x-1.5 px-2.5 2xl:px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                     isActive
                       ? 'text-primary-700 bg-primary-50 shadow-inner'
                       : 'text-neutral-600 hover:text-primary-700 hover:bg-neutral-100/80'
                   }`}
                 >
-                  {item.icon && <item.icon className="h-4 w-4" />}
+                  {item.icon && <item.icon className="hidden 2xl:block h-4 w-4" />}
                   <span>{t(item.key)}</span>
                   {isActive && (
                     <span className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-secondary-500" />
@@ -81,11 +81,11 @@ export function Header() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center space-x-3">
-            <SearchBar className="w-56" />
+          <div className="hidden xl:flex items-center space-x-2 shrink-0">
+            <SearchBar className="w-36 2xl:w-52" placeholder="Search..." />
             <ThemeToggle />
             <LanguageToggle />
-            <Link href="/bookings" className="btn-primary px-5 py-2.5">
+            <Link href="/bookings" className="btn-primary whitespace-nowrap px-4 py-2 text-sm">
               {t('bookNow')}
             </Link>
           </div>
@@ -94,7 +94,7 @@ export function Header() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
-            className="lg:hidden p-2.5 rounded-full text-neutral-700 hover:text-primary-700 hover:bg-primary-50 transition-colors"
+            className="xl:hidden p-2.5 rounded-full text-neutral-700 hover:text-primary-700 hover:bg-primary-50 transition-colors"
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -102,7 +102,7 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden border-t border-neutral-200/80">
+          <div className="xl:hidden border-t border-neutral-200/80">
             <div className="px-1 py-4 space-y-1.5">
               <SearchBar className="mb-4" />
               {navigation.map((item) => {

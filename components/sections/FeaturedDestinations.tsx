@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
 import { useTranslations } from 'next-intl'
-import { MapPin, Star, Clock, Users, ArrowRight, Heart } from 'lucide-react'
+import { MapPin, Clock, Users, ArrowRight, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { destinations as featuredDestinations } from '@/lib/data/destinations'
 
@@ -110,12 +110,6 @@ export function FeaturedDestinations() {
                   />
                 </button>
 
-                {/* Rating */}
-                <div className="absolute bottom-4 left-4 flex items-center space-x-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
-                  <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                  <span className="text-sm font-medium">{destination.rating}</span>
-                  <span className="text-xs text-neutral-500">({destination.reviews})</span>
-                </div>
               </div>
 
               {/* Content */}
@@ -162,10 +156,12 @@ export function FeaturedDestinations() {
                     <span className="text-2xl font-bold text-primary-600">{destination.price}</span>
                     <span className="text-sm text-neutral-500">{t('perPerson')}</span>
                   </div>
-                  <Button size="sm" className="group">
-                    {t('explore')}
-                    <ArrowRight className="ml-1 h-3 w-3 group-hover:translate-x-1 transition-transform" />
-                  </Button>
+                  <Link href={`/destinations/${destination.id}`}>
+                    <Button size="sm" className="group">
+                      {t('explore')}
+                      <ArrowRight className="ml-1 h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </div>

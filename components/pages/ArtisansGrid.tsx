@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { Star, MapPin, Phone, Mail, Heart, MessageCircle, Award, Users, Clock, DollarSign } from 'lucide-react'
+import { MapPin, Heart, MessageCircle, Clock, DollarSign } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 const artisans = [
@@ -12,13 +12,9 @@ const artisans = [
     name: 'Rajesh Soren',
     craft: 'Wood Carving',
     location: 'Ranchi',
-    rating: 4.9,
-    reviews: 47,
-    experience: '15+ years',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Tribal Masks', 'Decorative Items', 'Furniture'],
     description: 'Master craftsman specializing in traditional tribal wood carvings with modern designs.',
-    isVerified: true,
     isOnline: true,
     priceRange: '₹500 - ₹5,000',
     responseTime: 'Within 2 hours',
@@ -29,13 +25,9 @@ const artisans = [
     name: 'Priya Devi',
     craft: 'Handloom Weaving',
     location: 'Hazaribagh',
-    rating: 4.8,
-    reviews: 32,
-    experience: '12+ years',
     image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Sarees', 'Shawls', 'Home Textiles'],
     description: 'Expert weaver creating beautiful handloom textiles using traditional techniques.',
-    isVerified: true,
     isOnline: false,
     priceRange: '₹800 - ₹8,000',
     responseTime: 'Within 4 hours',
@@ -46,13 +38,9 @@ const artisans = [
     name: 'Amit Kumar',
     craft: 'Metal Work',
     location: 'Jamshedpur',
-    rating: 4.7,
-    reviews: 28,
-    experience: '8+ years',
     image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Jewelry', 'Sculptures', 'Utensils'],
     description: 'Skilled metalworker creating intricate jewelry and decorative items.',
-    isVerified: false,
     isOnline: true,
     priceRange: '₹300 - ₹3,000',
     responseTime: 'Within 1 hour',
@@ -63,13 +51,9 @@ const artisans = [
     name: 'Sunita Oraon',
     craft: 'Pottery',
     location: 'Gumla',
-    rating: 4.6,
-    reviews: 41,
-    experience: '20+ years',
     image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Traditional Pots', 'Decorative Items', 'Cooking Utensils'],
     description: 'Traditional potter preserving ancient techniques and creating functional art.',
-    isVerified: true,
     isOnline: false,
     priceRange: '₹200 - ₹2,500',
     responseTime: 'Within 6 hours',
@@ -80,13 +64,9 @@ const artisans = [
     name: 'Vikram Singh',
     craft: 'Bamboo Craft',
     location: 'Dumka',
-    rating: 4.5,
-    reviews: 35,
-    experience: '10+ years',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Baskets', 'Furniture', 'Decorative Items'],
     description: 'Expert in sustainable bamboo crafts and eco-friendly home decor.',
-    isVerified: true,
     isOnline: true,
     priceRange: '₹400 - ₹4,000',
     responseTime: 'Within 3 hours',
@@ -97,13 +77,9 @@ const artisans = [
     name: 'Meera Devi',
     craft: 'Textile Embroidery',
     location: 'Deoghar',
-    rating: 4.8,
-    reviews: 29,
-    experience: '18+ years',
     image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Traditional Embroidery', 'Custom Designs', 'Wedding Attire'],
     description: 'Master of traditional embroidery techniques with contemporary designs.',
-    isVerified: true,
     isOnline: false,
     priceRange: '₹1,000 - ₹10,000',
     responseTime: 'Within 5 hours',
@@ -124,7 +100,7 @@ const craftCategories = [
 export function ArtisansGrid() {
   const [favorites, setFavorites] = useState<number[]>([])
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [sortBy, setSortBy] = useState<'rating' | 'experience' | 'price' | 'name'>('rating')
+  const [sortBy, setSortBy] = useState<'price' | 'name'>('name')
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
 
   const toggleFavorite = (id: number) => {
@@ -141,15 +117,11 @@ export function ArtisansGrid() {
 
   const sortedArtisans = [...filteredArtisans].sort((a, b) => {
     switch (sortBy) {
-      case 'name':
-        return a.name.localeCompare(b.name)
-      case 'experience':
-        return parseInt(b.experience) - parseInt(a.experience)
       case 'price':
         return parseInt(a.priceRange.split(' - ')[0].replace('₹', '').replace(',', '')) - 
                parseInt(b.priceRange.split(' - ')[0].replace('₹', '').replace(',', ''))
       default:
-        return b.rating - a.rating
+        return a.name.localeCompare(b.name)
     }
   })
 
@@ -200,8 +172,6 @@ export function ArtisansGrid() {
             onChange={(e) => setSortBy(e.target.value as any)}
             className="px-3 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
           >
-            <option value="rating">Highest Rated</option>
-            <option value="experience">Most Experienced</option>
             <option value="price">Price: Low to High</option>
             <option value="name">Name A-Z</option>
           </select>
@@ -236,16 +206,6 @@ export function ArtisansGrid() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               
-              {/* Verification Badge */}
-              {artisan.isVerified && (
-                <div className="absolute top-4 left-4">
-                  <div className="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium flex items-center space-x-1">
-                    <Award className="h-3 w-3" />
-                    <span>Verified</span>
-                  </div>
-                </div>
-              )}
-
               {/* Online Status */}
               <div className="absolute top-4 right-4">
                 <div className={`w-3 h-3 rounded-full ${
@@ -267,12 +227,6 @@ export function ArtisansGrid() {
                 />
               </button>
 
-              {/* Rating */}
-              <div className="absolute bottom-4 left-4 flex items-center space-x-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
-                <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                <span className="text-sm font-medium">{artisan.rating}</span>
-                <span className="text-xs text-neutral-500">({artisan.reviews})</span>
-              </div>
             </div>
 
             {/* Content */}
@@ -288,8 +242,6 @@ export function ArtisansGrid() {
               <div className="flex items-center space-x-1 text-sm text-neutral-500 mb-3">
                 <MapPin className="h-4 w-4" />
                 <span>{artisan.location}</span>
-                <span>•</span>
-                <span>{artisan.experience}</span>
               </div>
 
               <p className="text-sm text-neutral-600 mb-4 line-clamp-2">
@@ -344,29 +296,17 @@ export function ArtisansGrid() {
               </div>
 
               {/* Actions */}
-              <div className="flex space-x-2">
-                <Button size="sm" className="flex-1">
+              <Link href="/contact" className="block">
+                <Button size="sm" className="w-full">
                   <MessageCircle className="mr-1 h-3 w-3" />
                   Contact
                 </Button>
-                <Button size="sm" variant="outline">
-                  <Phone className="h-3 w-3" />
-                </Button>
-                <Button size="sm" variant="outline">
-                  <Mail className="h-3 w-3" />
-                </Button>
-              </div>
+              </Link>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Load More */}
-      <div className="text-center mt-12">
-        <Button variant="outline" size="lg">
-          Load More Artisans
-        </Button>
-      </div>
     </div>
   )
 }

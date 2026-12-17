@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { unstable_setRequestLocale } from 'next-intl/server'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { MapPin, Star, Clock, Users, ArrowLeft, Heart, Share2, Calendar, Phone, Mail } from 'lucide-react'
+import { MapPin, Clock, Users, ArrowLeft, Calendar, Phone, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { destinations, destinationDetails, getDestination } from '@/lib/data/destinations'
 
@@ -66,11 +66,6 @@ export default function DestinationPage({ params }: DestinationPageProps) {
               <span className="bg-primary-500 px-3 py-1 rounded-full text-sm font-medium">
                 {destination.category}
               </span>
-              <div className="flex items-center gap-1">
-                <Star className="h-4 w-4 fill-current text-yellow-400" />
-                <span className="text-sm">{destination.rating}</span>
-                <span className="text-sm text-neutral-300">({destination.reviews} reviews)</span>
-              </div>
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold mb-4">
@@ -164,19 +159,11 @@ export default function DestinationPage({ params }: DestinationPageProps) {
               </div>
 
               <div className="space-y-3">
-                <Button className="w-full" size="lg">
-                  Book Now
-                </Button>
-                <div className="flex gap-2">
-                  <Button variant="outline" className="flex-1">
-                    <Heart className="h-4 w-4 mr-2" />
-                    Save
+                <Link href="/bookings">
+                  <Button className="w-full" size="lg">
+                    Book Now
                   </Button>
-                  <Button variant="outline" className="flex-1">
-                    <Share2 className="h-4 w-4 mr-2" />
-                    Share
-                  </Button>
-                </div>
+                </Link>
               </div>
             </div>
 

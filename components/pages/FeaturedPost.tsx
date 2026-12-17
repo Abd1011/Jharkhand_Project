@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { Calendar, User, Clock, Heart, Share2, Tag, Eye, BookOpen } from 'lucide-react'
+import { Calendar, User, Tag, BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 // Helper function to format dates consistently
@@ -29,19 +29,10 @@ const featuredPost = {
   image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
   category: 'Travel Guide',
   tags: ['Travel Guide', 'Hidden Gems', 'Nature', 'Culture', 'Adventure'],
-  likes: 324,
-  views: 4500,
-  isLiked: false,
   isFeatured: true
 }
 
 export function FeaturedPost() {
-  const [isLiked, setIsLiked] = useState(featuredPost.isLiked)
-
-  const toggleLike = () => {
-    setIsLiked(!isLiked)
-  }
-
   return (
     <div className="card-hover group mb-12">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
@@ -57,7 +48,7 @@ export function FeaturedPost() {
           
           {/* Featured Badge */}
           <div className="absolute top-4 left-4">
-            <span className="bg-secondary-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+            <span className="bg-secondary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
               Featured Story
             </span>
           </div>
@@ -69,35 +60,6 @@ export function FeaturedPost() {
             </span>
           </div>
 
-          {/* Stats */}
-          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-            <div className="flex items-center space-x-4 text-white text-sm">
-              <div className="flex items-center space-x-1">
-                <Eye className="h-4 w-4" />
-                <span>{featuredPost.views.toLocaleString()}</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <Heart className="h-4 w-4" />
-                <span>{featuredPost.likes}</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <Clock className="h-4 w-4" />
-                <span>{featuredPost.readTime}</span>
-              </div>
-            </div>
-            <button
-              onClick={toggleLike}
-              className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors"
-            >
-              <Heart 
-                className={`h-4 w-4 ${
-                  isLiked 
-                    ? 'text-red-500 fill-current' 
-                    : 'text-neutral-400'
-                }`} 
-              />
-            </button>
-          </div>
         </div>
 
         {/* Content */}
@@ -150,11 +112,6 @@ export function FeaturedPost() {
                 Read Full Story
               </Button>
             </Link>
-            <div className="flex space-x-2">
-              <button className="p-2 text-neutral-400 hover:text-primary-600 transition-colors">
-                <Share2 className="h-5 w-5" />
-              </button>
-            </div>
           </div>
         </div>
       </div>

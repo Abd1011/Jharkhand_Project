@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { unstable_setRequestLocale } from 'next-intl/server'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { Calendar, User, Clock, ArrowLeft, Heart, Share2, Tag, ArrowRight } from 'lucide-react'
+import { Calendar, User, Clock, ArrowLeft, Tag, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { blogPosts } from '@/lib/data/blog'
 
@@ -178,19 +178,6 @@ export default function BlogPage({ params }: BlogPageProps) {
                 </div>
               </div>
 
-              {/* Actions */}
-              <div className="flex items-center justify-between mt-8 pt-8 border-t border-neutral-200">
-                <div className="flex items-center gap-4">
-                  <button className="flex items-center gap-2 text-neutral-600 hover:text-red-500 transition-colors">
-                    <Heart className="h-5 w-5" />
-                    <span>{post.likes} likes</span>
-                  </button>
-                  <button className="flex items-center gap-2 text-neutral-600 hover:text-primary-600 transition-colors">
-                    <Share2 className="h-5 w-5" />
-                    <span>Share</span>
-                  </button>
-                </div>
-              </div>
             </article>
           </div>
 

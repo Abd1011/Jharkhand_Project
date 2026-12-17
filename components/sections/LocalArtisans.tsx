@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
-import { Star, MapPin, Phone, Mail, Heart, MessageCircle, Award, Users } from 'lucide-react'
+import { MapPin, Heart, MessageCircle, Users } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 
@@ -13,13 +13,9 @@ const artisans = [
     name: 'Rajesh Soren',
     craft: 'Wood Carving',
     location: 'Ranchi',
-    rating: 4.9,
-    reviews: 47,
-    experience: '15+ years',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Tribal Masks', 'Decorative Items', 'Furniture'],
     description: 'Master craftsman specializing in traditional tribal wood carvings with modern designs.',
-    isVerified: true,
     isOnline: true
   },
   {
@@ -27,13 +23,9 @@ const artisans = [
     name: 'Priya Devi',
     craft: 'Handloom Weaving',
     location: 'Hazaribagh',
-    rating: 4.8,
-    reviews: 32,
-    experience: '12+ years',
     image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Sarees', 'Shawls', 'Home Textiles'],
     description: 'Expert weaver creating beautiful handloom textiles using traditional techniques.',
-    isVerified: true,
     isOnline: false
   },
   {
@@ -41,13 +33,9 @@ const artisans = [
     name: 'Amit Kumar',
     craft: 'Metal Work',
     location: 'Jamshedpur',
-    rating: 4.7,
-    reviews: 28,
-    experience: '8+ years',
     image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Jewelry', 'Sculptures', 'Utensils'],
     description: 'Skilled metalworker creating intricate jewelry and decorative items.',
-    isVerified: false,
     isOnline: true
   },
   {
@@ -55,23 +43,19 @@ const artisans = [
     name: 'Sunita Oraon',
     craft: 'Pottery',
     location: 'Gumla',
-    rating: 4.6,
-    reviews: 41,
-    experience: '20+ years',
     image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Traditional Pots', 'Decorative Items', 'Cooking Utensils'],
     description: 'Traditional potter preserving ancient techniques and creating functional art.',
-    isVerified: true,
     isOnline: false
   }
 ]
 
 const craftCategories = [
-  { id: 'all', name: 'All Crafts', count: 24 },
-  { id: 'wood', name: 'Wood Carving', count: 6 },
-  { id: 'textile', name: 'Handloom', count: 8 },
-  { id: 'metal', name: 'Metal Work', count: 4 },
-  { id: 'pottery', name: 'Pottery', count: 6 }
+  { id: 'all', name: 'All Crafts' },
+  { id: 'wood', name: 'Wood Carving' },
+  { id: 'textile', name: 'Handloom' },
+  { id: 'metal', name: 'Metal Work' },
+  { id: 'pottery', name: 'Pottery' }
 ]
 
 export function LocalArtisans() {
@@ -116,7 +100,7 @@ export function LocalArtisans() {
                   : 'bg-white text-neutral-700 hover:bg-primary-50 hover:text-primary-600'
               }`}
             >
-              {category.name} ({category.count})
+              {category.name}
             </button>
           ))}
         </div>
@@ -139,16 +123,6 @@ export function LocalArtisans() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 
-                {/* Verification Badge */}
-                {artisan.isVerified && (
-                  <div className="absolute top-4 left-4">
-                    <div className="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium flex items-center space-x-1">
-                      <Award className="h-3 w-3" />
-                      <span>{t('verified')}</span>
-                    </div>
-                  </div>
-                )}
-
                 {/* Online Status */}
                 <div className="absolute top-4 right-4">
                   <div className={`w-3 h-3 rounded-full ${
@@ -170,12 +144,6 @@ export function LocalArtisans() {
                   />
                 </button>
 
-                {/* Rating */}
-                <div className="absolute bottom-4 left-4 flex items-center space-x-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
-                  <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                  <span className="text-sm font-medium">{artisan.rating}</span>
-                  <span className="text-xs text-neutral-500">({artisan.reviews})</span>
-                </div>
               </div>
 
               {/* Content */}
@@ -191,8 +159,6 @@ export function LocalArtisans() {
                 <div className="flex items-center space-x-1 text-sm text-neutral-500 mb-3">
                   <MapPin className="h-4 w-4" />
                   <span>{artisan.location}</span>
-                  <span>•</span>
-                  <span>{artisan.experience}</span>
                 </div>
 
                 <p className="text-sm text-neutral-600 mb-4 line-clamp-2">
@@ -220,41 +186,15 @@ export function LocalArtisans() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex space-x-2">
-                  <Button size="sm" className="flex-1">
+                <Link href="/contact" className="block">
+                  <Button size="sm" className="w-full">
                     <MessageCircle className="mr-1 h-3 w-3" />
                     {t('contact')}
                   </Button>
-                  <Button size="sm" variant="outline">
-                    <Phone className="h-3 w-3" />
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    <Mail className="h-3 w-3" />
-                  </Button>
-                </div>
+                </Link>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-primary-600 mb-2">100+</div>
-            <div className="text-neutral-600">Registered Artisans</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-primary-600 mb-2">15+</div>
-            <div className="text-neutral-600">Craft Categories</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-primary-600 mb-2">500+</div>
-            <div className="text-neutral-600">Products Available</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-primary-600 mb-2">4.8</div>
-            <div className="text-neutral-600">Average Rating</div>
-          </div>
         </div>
 
         {/* CTA */}
@@ -268,13 +208,17 @@ export function LocalArtisans() {
               with our talented artisans. Book workshops, purchase authentic products, or simply learn their stories.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-              <Button size="lg" className="group">
-                <Users className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                {t('browseAll')}
-              </Button>
-              <Button variant="outline" size="lg">
-                {t('becomeArtisan')}
-              </Button>
+              <Link href="/artisans">
+                <Button size="lg" className="group">
+                  <Users className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                  {t('browseAll')}
+                </Button>
+              </Link>
+              <Link href="/contact">
+                <Button variant="outline" size="lg">
+                  {t('becomeArtisan')}
+                </Button>
+              </Link>
             </div>
           </div>
         </div>

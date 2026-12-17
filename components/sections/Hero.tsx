@@ -24,13 +24,6 @@ const heroImages = [
   }
 ]
 
-const quickStats = [
-  { number: '50+', label: 'Natural Sites' },
-  { number: '25+', label: 'Tribal Villages' },
-  { number: '15+', label: 'Wildlife Sanctuaries' },
-  { number: '100+', label: 'Local Artisans' }
-]
-
 export function Hero() {
   const t = useTranslations('hero')
   const [currentImage, setCurrentImage] = useState(0)
@@ -124,23 +117,6 @@ export function Hero() {
             </Link>
           </div>
 
-          {/* Quick Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            {quickStats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-white/15 bg-white/10 px-4 py-5 backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:-translate-y-0.5 animate-fade-in"
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
-                <div className="font-display text-3xl md:text-4xl font-bold text-white mb-1">
-                  {stat.number}
-                </div>
-                <div className="text-[11px] md:text-xs uppercase tracking-[0.16em] text-beige-50/75">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 

@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Calendar, MapPin, Users, Download, Share2, Heart, Clock, Star } from 'lucide-react'
+import { Calendar, MapPin, Users, Heart, Clock } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
+import Link from '@/components/ui/Link'
 
 const planningSteps = [
   {
@@ -38,7 +39,6 @@ const sampleItineraries = [
     title: 'Jharkhand Nature Trail',
     duration: '5 Days',
     difficulty: 'Easy',
-    rating: 4.8,
     price: '₹15,000',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
     highlights: ['Netarhat Hill Station', 'Betalghat Waterfall', 'Hazaribagh Wildlife', 'Local Tribal Villages'],
@@ -49,7 +49,6 @@ const sampleItineraries = [
     title: 'Cultural Heritage Tour',
     duration: '7 Days',
     difficulty: 'Medium',
-    rating: 4.6,
     price: '₹22,000',
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
     highlights: ['Ancient Temples', 'Tribal Museums', 'Artisan Workshops', 'Cultural Performances'],
@@ -60,7 +59,6 @@ const sampleItineraries = [
     title: 'Adventure Expedition',
     duration: '4 Days',
     difficulty: 'Hard',
-    rating: 4.9,
     price: '₹18,500',
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
     highlights: ['Rock Climbing', 'Trekking', 'Wildlife Safari', 'Camping'],
@@ -146,7 +144,7 @@ export function HowToPlan() {
                   {/* Popular Badge */}
                   {itinerary.isPopular && (
                     <div className="absolute top-4 left-4">
-                      <span className="bg-secondary-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                      <span className="bg-secondary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
                         Popular
                       </span>
                     </div>
@@ -166,11 +164,6 @@ export function HowToPlan() {
                     />
                   </button>
 
-                  {/* Rating */}
-                  <div className="absolute bottom-4 left-4 flex items-center space-x-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
-                    <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                    <span className="text-sm font-medium">{itinerary.rating}</span>
-                  </div>
                 </div>
 
                 {/* Content */}
@@ -222,17 +215,11 @@ export function HowToPlan() {
                       <span className="text-2xl font-bold text-primary-600">{itinerary.price}</span>
                       <span className="text-sm text-neutral-500">/person</span>
                     </div>
-                    <div className="flex space-x-2">
-                      <Button size="sm" variant="outline">
-                        <Share2 className="h-3 w-3" />
-                      </Button>
-                      <Button size="sm" variant="outline">
-                        <Download className="h-3 w-3" />
-                      </Button>
+                    <Link href="/itineraries">
                       <Button size="sm">
                         View Details
                       </Button>
-                    </div>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -251,13 +238,17 @@ export function HowToPlan() {
               Start your Jharkhand adventure today!
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-              <Button size="lg" className="group">
-                {t('createItinerary')}
-                <Calendar className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-              </Button>
-              <Button variant="outline" size="lg">
-                {t('browseAll')}
-              </Button>
+              <Link href="/itineraries">
+                <Button size="lg" className="group">
+                  {t('createItinerary')}
+                  <Calendar className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                </Button>
+              </Link>
+              <Link href="/itineraries">
+                <Button variant="outline" size="lg">
+                  {t('browseAll')}
+                </Button>
+              </Link>
             </div>
           </div>
         </div>

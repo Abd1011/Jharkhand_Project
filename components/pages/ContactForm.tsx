@@ -190,7 +190,7 @@ export function ContactForm() {
               value={formData.travelDates}
               onChange={handleChange}
               className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              placeholder="e.g., March 15-20, 2024"
+              placeholder="e.g., Mar 15-20"
             />
           </div>
           
@@ -204,7 +204,7 @@ export function ContactForm() {
               onChange={handleChange}
               className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             >
-              <option value="">Select group size</option>
+              <option value="">Group size</option>
               <option value="1-2">1-2 people</option>
               <option value="3-5">3-5 people</option>
               <option value="6-10">6-10 people</option>
@@ -222,7 +222,7 @@ export function ContactForm() {
               onChange={handleChange}
               className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             >
-              <option value="">Select budget</option>
+              <option value="">Budget</option>
               <option value="under-5000">Under ₹5,000</option>
               <option value="5000-15000">₹5,000 - ₹15,000</option>
               <option value="15000-30000">₹15,000 - ₹30,000</option>

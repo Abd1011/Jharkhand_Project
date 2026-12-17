@@ -25,10 +25,6 @@ const LocalArtisans = dynamic(() => import('@/components/sections/LocalArtisans'
   loading: () => <LoadingSkeleton className="h-80" />
 })
 
-const ReviewsTestimonials = dynamic(() => import('@/components/sections/ReviewsTestimonials').then(mod => ({ default: mod.ReviewsTestimonials })), {
-  loading: () => <LoadingSkeleton className="h-96" />
-})
-
 const LatestStories = dynamic(() => import('@/components/sections/LatestStories').then(mod => ({ default: mod.LatestStories })), {
   loading: () => <LoadingSkeleton className="h-80" />
 })
@@ -56,10 +52,6 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
       
       <Suspense fallback={<LoadingSkeleton className="h-80" />}>
         <LocalArtisans />
-      </Suspense>
-      
-      <Suspense fallback={<LoadingSkeleton className="h-96" />}>
-        <ReviewsTestimonials />
       </Suspense>
       
       <Suspense fallback={<LoadingSkeleton className="h-80" />}>

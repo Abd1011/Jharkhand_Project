@@ -12,8 +12,6 @@ export type BlogPost = {
   image: string
   category: string
   tags: string[]
-  likes: number
-  isLiked: boolean
   isFeatured: boolean
 }
 
@@ -31,8 +29,6 @@ const basePosts: BlogPost[] = [
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Nature',
     tags: ['Waterfalls', 'Adventure', 'Photography'],
-    likes: 124,
-    isLiked: false,
     isFeatured: true
   },
   {
@@ -47,8 +43,6 @@ const basePosts: BlogPost[] = [
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Culture',
     tags: ['Tribal Culture', 'Art', 'Heritage'],
-    likes: 89,
-    isLiked: true,
     isFeatured: false
   },
   {
@@ -63,8 +57,6 @@ const basePosts: BlogPost[] = [
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Wildlife',
     tags: ['Photography', 'Wildlife', 'Safari'],
-    likes: 156,
-    isLiked: false,
     isFeatured: false
   },
   {
@@ -79,8 +71,6 @@ const basePosts: BlogPost[] = [
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     category: 'Sustainability',
     tags: ['Eco-tourism', 'Conservation', 'Community'],
-    likes: 203,
-    isLiked: true,
     isFeatured: false
   }
 ]
@@ -135,8 +125,6 @@ These hidden waterfalls represent the untamed beauty of Jharkhand and offer expe
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
     category: 'Nature',
     tags: ['Waterfalls', 'Adventure', 'Photography', 'Nature'],
-    likes: 124,
-    isLiked: false,
     isFeatured: true
   },
   {
@@ -176,8 +164,6 @@ The tribal art and culture of Jharkhand represent a living heritage that continu
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
     category: 'Culture',
     tags: ['Tribal Art', 'Culture', 'Heritage', 'Handicrafts'],
-    likes: 89,
-    isLiked: false,
     isFeatured: false
   },
   {
@@ -233,8 +219,6 @@ Spend a day at the park's interpretation centre to learn about the forest's ecol
     image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
     category: 'Wildlife',
     tags: ['Photography', 'Wildlife', 'Safari'],
-    likes: 156,
-    isLiked: false,
     isFeatured: false
   },
   {
@@ -295,8 +279,6 @@ Every small choice adds up. When thousands of travellers follow these habits, Jh
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
     category: 'Sustainability',
     tags: ['Eco-tourism', 'Conservation', 'Community'],
-    likes: 203,
-    isLiked: true,
     isFeatured: false
   }
 ]

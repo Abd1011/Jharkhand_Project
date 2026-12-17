@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Search, Filter, MapPin, Calendar, Users, DollarSign, Star } from 'lucide-react'
+import { Search, Filter, MapPin, Calendar, Users, DollarSign } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 const searchFilters = {
@@ -26,10 +26,7 @@ const searchFilters = {
     { id: 'luxury', name: 'Luxury (₹15,000+)' }
   ],
   rating: [
-    { id: 'all', name: 'Any Rating' },
-    { id: '4.5+', name: '4.5+ Stars' },
-    { id: '4.0+', name: '4.0+ Stars' },
-    { id: '3.5+', name: '3.5+ Stars' }
+    { id: 'all', name: 'Any Rating' }
   ]
 }
 
@@ -161,24 +158,6 @@ export function SearchFilters() {
             </select>
           </div>
 
-          {/* Rating Filter */}
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-2">
-              <Star className="inline h-4 w-4 mr-1" />
-              Rating
-            </label>
-            <select
-              value={selectedFilters.rating}
-              onChange={(e) => handleFilterChange('rating', e.target.value)}
-              className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            >
-              {searchFilters.rating.map((rating) => (
-                <option key={rating.id} value={rating.id}>
-                  {rating.name}
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
       )}
 
@@ -189,7 +168,7 @@ export function SearchFilters() {
           <span>Sort by:</span>
           <select className="border border-neutral-300 rounded px-2 py-1 text-sm">
             <option>Most Popular</option>
-            <option>Highest Rated</option>
+
             <option>Distance</option>
             <option>Price</option>
           </select>

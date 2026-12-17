@@ -3,8 +3,6 @@ import Link from '@/components/ui/Link'
 import { Logo } from '@/components/ui/Logo'
 import { 
   MapPin, 
-  Phone, 
-  Mail, 
   Globe
 } from 'lucide-react'
 
@@ -17,13 +15,12 @@ const footerLinks = {
   ],
   plan: [
     { key: 'footer.tripPlanner', href: '/itineraries' },
+    { key: 'navigation.explore', href: '/explore' },
     { key: 'footer.localGuides', href: '/artisans' },
-    { key: 'footer.accommodation', href: '/contact' },
-    { key: 'footer.transportation', href: '/contact' },
   ],
   support: [
     { key: 'footer.helpCenter', href: '/contact' },
-    { key: 'footer.safetyGuidelines', href: '/about' },
+    { key: 'footer.aboutUs', href: '/about' },
   ],
   connect: [
     { key: 'footer.aboutUs', href: '/about' },
@@ -125,33 +122,13 @@ export function Footer() {
 
         {/* Contact Info */}
         <div className="mt-14 pt-8 border-t border-white/10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="flex items-center space-x-4 rounded-2xl bg-white/5 px-4 py-3 ring-1 ring-white/10">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500/25 text-primary-200">
-                <MapPin className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-neutral-400">{t('common.address')}</p>
-                <p className="text-white text-sm font-medium">Ranchi, Jharkhand, India</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4 rounded-2xl bg-white/5 px-4 py-3 ring-1 ring-white/10">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500/25 text-primary-200">
-                <Phone className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-neutral-400">{t('common.phone')}</p>
-                <p className="text-white text-sm font-medium">+91 123 456 7890</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4 rounded-2xl bg-white/5 px-4 py-3 ring-1 ring-white/10">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500/25 text-primary-200">
-                <Mail className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-neutral-400">{t('common.email')}</p>
-                <p className="text-white text-sm font-medium">info@jharkhandtourism.com</p>
-              </div>
+          <div className="flex items-center space-x-4 rounded-2xl bg-white/5 px-4 py-3 ring-1 ring-white/10 max-w-md">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500/25 text-primary-200">
+              <MapPin className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-xs uppercase tracking-wider text-neutral-400">{t('common.address')}</p>
+              <p className="text-white text-sm font-medium">Ranchi, Jharkhand, India</p>
             </div>
           </div>
         </div>

@@ -6,7 +6,7 @@ export default function AdminPage({ params: { locale } }: { params: { locale: st
 
   return (
     <div className="min-h-screen pt-16 lg:pt-20 bg-neutral-50">
-      <div className="container-custom py-8">
+      <div className="container-custom px-4 sm:px-6 lg:px-8 py-8">
         <AdminDashboard />
       </div>
     </div>
