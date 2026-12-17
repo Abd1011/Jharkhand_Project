@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
 import { Calendar, User, Clock, ArrowRight, Heart, Share2, Tag } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 
 // Helper function to format dates consistently
@@ -92,6 +93,7 @@ const categories = [
 ]
 
 export function LatestStories() {
+  const t = useTranslations('blog')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [likedPosts, setLikedPosts] = useState<number[]>(
     blogPosts.filter(post => post.isLiked).map(post => post.id)
@@ -118,11 +120,10 @@ export function LatestStories() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
-            Latest <span className="text-gradient">Stories</span>
+            {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
-            Dive into inspiring travel stories, cultural insights, and expert tips 
-            from our community of travelers and local experts.
+            {t('subtitle')}
           </p>
         </div>
 
@@ -161,7 +162,7 @@ export function LatestStories() {
                   {/* Featured Badge */}
                   <div className="absolute top-4 left-4">
                     <span className="bg-secondary-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                      Featured Story
+                      {t('featuredStory')}
                     </span>
                   </div>
 
@@ -237,7 +238,7 @@ export function LatestStories() {
                     </div>
                     <Link href={`/blog/${featuredPost.id}`}>
                       <Button className="group">
-                        Read More
+                        {t('readMore')}
                         <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                       </Button>
                     </Link>
@@ -353,7 +354,7 @@ export function LatestStories() {
                   </div>
                   <Link href={`/blog/${post.id}`}>
                     <Button size="sm" variant="outline" className="group">
-                      Read
+                      {t('readMore')}
                       <ArrowRight className="ml-1 h-3 w-3 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </Link>
@@ -367,7 +368,7 @@ export function LatestStories() {
         <div className="text-center">
           <Link href="/blog">
             <Button size="lg" variant="outline" className="group">
-              View All Stories
+              {t('viewAllStories')}
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>
           </Link>

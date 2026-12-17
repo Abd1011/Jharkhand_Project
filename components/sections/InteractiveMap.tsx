@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from '@/components/ui/Link'
 import { MapPin, Navigation, Filter, Layers, Search } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 
 const mapCategories = [
@@ -61,6 +62,17 @@ const featuredLocations = [
 ]
 
 export function InteractiveMap() {
+  const t = useTranslations('map')
+  const categoryLabel = (id: string, fallback: string) => {
+    switch (id) {
+      case 'all': return t('allCategories')
+      case 'natural': return t('naturalSites')
+      case 'cultural': return t('culturalHeritage')
+      case 'wildlife': return t('wildlife')
+      case 'adventure': return t('adventure')
+      default: return fallback
+    }
+  }
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [showFilters, setShowFilters] = useState(false)
 
@@ -74,11 +86,10 @@ export function InteractiveMap() {
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
-            Explore on the <span className="text-gradient">Map</span>
+            {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
-            Discover Jharkhand's treasures through our interactive map. 
-            Find destinations, plan routes, and explore the rich diversity of our state.
+            {t('subtitle')}
           </p>
         </div>
 
@@ -114,7 +125,7 @@ export function InteractiveMap() {
                     >
                       <div className="flex items-center space-x-3">
                         <div className={`w-3 h-3 rounded-full ${category.color}`} />
-                        <span className="font-medium">{category.name}</span>
+                        <span className="font-medium">{categoryLabel(category.id, category.name)}</span>
                       </div>
                       <span className="text-sm text-neutral-500">{category.count}</span>
                     </button>
@@ -204,7 +215,7 @@ export function InteractiveMap() {
         <div className="text-center mt-12">
           <Link href="/explore">
             <Button size="lg" className="group">
-              Explore Full Map
+              {t('viewFullMap')}
               <MapPin className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform" />
             </Button>
           </Link>

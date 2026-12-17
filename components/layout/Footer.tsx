@@ -1,3 +1,4 @@
+import { useTranslations, useLocale } from 'next-intl'
 import Link from '@/components/ui/Link'
 import { Logo } from '@/components/ui/Logo'
 import { 
@@ -8,34 +9,33 @@ import {
   Twitter, 
   Instagram, 
   Youtube,
-  Globe,
-  Heart
+  Globe
 } from 'lucide-react'
 
 const footerLinks = {
   explore: [
-    { name: 'Natural Sites', href: '/destinations?category=natural' },
-    { name: 'Cultural Heritage', href: '/destinations?category=cultural' },
-    { name: 'Adventure Sports', href: '/destinations?category=adventure' },
-    { name: 'Wildlife Sanctuaries', href: '/destinations?category=wildlife' },
+    { key: 'footer.naturalSites', href: '/destinations?category=natural' },
+    { key: 'footer.culturalHeritage', href: '/destinations?category=cultural' },
+    { key: 'footer.adventureSports', href: '/destinations?category=adventure' },
+    { key: 'footer.wildlifeSanctuaries', href: '/destinations?category=wildlife' },
   ],
   plan: [
-    { name: 'Trip Planner', href: '/itineraries' },
-    { name: 'Local Guides', href: '/guides' },
-    { name: 'Accommodation', href: '/accommodation' },
-    { name: 'Transportation', href: '/transport' },
+    { key: 'footer.tripPlanner', href: '/itineraries' },
+    { key: 'footer.localGuides', href: '/guides' },
+    { key: 'footer.accommodation', href: '/accommodation' },
+    { key: 'footer.transportation', href: '/transport' },
   ],
   support: [
-    { name: 'Help Center', href: '/help' },
-    { name: 'Safety Guidelines', href: '/safety' },
-    { name: 'Terms of Service', href: '/terms' },
-    { name: 'Privacy Policy', href: '/privacy' },
+    { key: 'footer.helpCenter', href: '/help' },
+    { key: 'footer.safetyGuidelines', href: '/safety' },
+    { key: 'footer.termsOfService', href: '/terms' },
+    { key: 'footer.privacyPolicy', href: '/privacy' },
   ],
   connect: [
-    { name: 'About Us', href: '/about' },
-    { name: 'Contact', href: '/contact' },
-    { name: 'Press Kit', href: '/press' },
-    { name: 'Careers', href: '/careers' },
+    { key: 'footer.aboutUs', href: '/about' },
+    { key: 'navigation.contact', href: '/contact' },
+    { key: 'footer.pressKit', href: '/press' },
+    { key: 'footer.careers', href: '/careers' },
   ],
 }
 
@@ -47,6 +47,9 @@ const socialLinks = [
 ]
 
 export function Footer() {
+  const t = useTranslations()
+  const locale = useLocale()
+
   return (
     <footer className="bg-neutral-900 text-white">
       {/* Main Footer Content */}
@@ -79,15 +82,15 @@ export function Footer() {
 
           {/* Explore */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Explore</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('footer.explore')}</h3>
             <ul className="space-y-3">
               {footerLinks.explore.map((link) => (
-                <li key={link.name}>
+                <li key={link.key}>
                   <Link 
                     href={link.href}
                     className="text-neutral-300 hover:text-white transition-colors duration-200"
                   >
-                    {link.name}
+                    {t(link.key)}
                   </Link>
                 </li>
               ))}
@@ -96,15 +99,15 @@ export function Footer() {
 
           {/* Plan Your Trip */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Plan Your Trip</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('footer.planTrip')}</h3>
             <ul className="space-y-3">
               {footerLinks.plan.map((link) => (
-                <li key={link.name}>
+                <li key={link.key}>
                   <Link 
                     href={link.href}
                     className="text-neutral-300 hover:text-white transition-colors duration-200"
                   >
-                    {link.name}
+                    {t(link.key)}
                   </Link>
                 </li>
               ))}
@@ -113,15 +116,15 @@ export function Footer() {
 
           {/* Support */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Support</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('footer.support')}</h3>
             <ul className="space-y-3">
               {footerLinks.support.map((link) => (
-                <li key={link.name}>
+                <li key={link.key}>
                   <Link 
                     href={link.href}
                     className="text-neutral-300 hover:text-white transition-colors duration-200"
                   >
-                    {link.name}
+                    {t(link.key)}
                   </Link>
                 </li>
               ))}
@@ -135,21 +138,21 @@ export function Footer() {
             <div className="flex items-center space-x-3">
               <MapPin className="h-5 w-5 text-primary-400" />
               <div>
-                <p className="text-sm text-neutral-400">Office Address</p>
+                <p className="text-sm text-neutral-400">{t('common.address')}</p>
                 <p className="text-white">Ranchi, Jharkhand, India</p>
               </div>
             </div>
             <div className="flex items-center space-x-3">
               <Phone className="h-5 w-5 text-primary-400" />
               <div>
-                <p className="text-sm text-neutral-400">Phone</p>
+                <p className="text-sm text-neutral-400">{t('common.phone')}</p>
                 <p className="text-white">+91 123 456 7890</p>
               </div>
             </div>
             <div className="flex items-center space-x-3">
               <Mail className="h-5 w-5 text-primary-400" />
               <div>
-                <p className="text-sm text-neutral-400">Email</p>
+                <p className="text-sm text-neutral-400">{t('common.email')}</p>
                 <p className="text-white">info@jharkhandtourism.com</p>
               </div>
             </div>
@@ -165,27 +168,23 @@ export function Footer() {
               <p>&copy; 2024 Jharkhand Tourism Board. All rights reserved.</p>
               <div className="flex items-center space-x-2">
                 <Globe className="h-4 w-4" />
-                <span>English</span>
+                <span>{locale === 'hi' ? 'हिन्दी' : 'English'}</span>
               </div>
             </div>
             <div className="flex items-center space-x-6 text-sm">
               <Link href="/terms" className="text-neutral-400 hover:text-white transition-colors duration-200">
-                Terms
+                {t('common.terms')}
               </Link>
               <Link href="/privacy" className="text-neutral-400 hover:text-white transition-colors duration-200">
-                Privacy
+                {t('common.privacy')}
               </Link>
               <Link href="/cookies" className="text-neutral-400 hover:text-white transition-colors duration-200">
-                Cookies
+                {t('common.cookies')}
               </Link>
             </div>
           </div>
           <div className="mt-4 text-center">
-            <p className="text-sm text-neutral-500 flex items-center justify-center space-x-1">
-              <span>Made with</span>
-              <Heart className="h-4 w-4 text-red-500" />
-              <span>for Jharkhand</span>
-            </p>
+            <p className="text-sm text-neutral-500">{t('footer.madeWithLove')}</p>
           </div>
         </div>
       </div>

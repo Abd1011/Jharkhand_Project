@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
 import { Star, MapPin, Phone, Mail, Heart, MessageCircle, Award, Users } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 
 const artisans = [
@@ -74,6 +75,7 @@ const craftCategories = [
 ]
 
 export function LocalArtisans() {
+  const t = useTranslations('artisans')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [favorites, setFavorites] = useState<number[]>([])
 
@@ -95,11 +97,10 @@ export function LocalArtisans() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
-            Meet Our <span className="text-gradient">Local Artisans</span>
+            {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
-            Discover the talented craftspeople who keep Jharkhand's traditional arts alive. 
-            Connect directly with artisans, learn their techniques, and support local communities.
+            {t('subtitle')}
           </p>
         </div>
 
@@ -143,7 +144,7 @@ export function LocalArtisans() {
                   <div className="absolute top-4 left-4">
                     <div className="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium flex items-center space-x-1">
                       <Award className="h-3 w-3" />
-                      <span>Verified</span>
+                      <span>{t('verified')}</span>
                     </div>
                   </div>
                 )}
@@ -200,7 +201,7 @@ export function LocalArtisans() {
 
                 {/* Specialties */}
                 <div className="mb-4">
-                  <h4 className="text-xs font-semibold text-neutral-700 mb-2">Specialties:</h4>
+                  <h4 className="text-xs font-semibold text-neutral-700 mb-2">{t('specialties')}:</h4>
                   <div className="flex flex-wrap gap-1">
                     {artisan.specialties.slice(0, 2).map((specialty) => (
                       <span 
@@ -222,7 +223,7 @@ export function LocalArtisans() {
                 <div className="flex space-x-2">
                   <Button size="sm" className="flex-1">
                     <MessageCircle className="mr-1 h-3 w-3" />
-                    Contact
+                    {t('contact')}
                   </Button>
                   <Button size="sm" variant="outline">
                     <Phone className="h-3 w-3" />
@@ -260,7 +261,7 @@ export function LocalArtisans() {
         <div className="text-center">
           <div className="bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-8 md:p-12">
             <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-4">
-              Support Local Artisans
+              {t('supportArtisans')}
             </h3>
             <p className="text-lg text-neutral-600 mb-8 max-w-2xl mx-auto">
               Help preserve traditional crafts and support local communities by connecting 
@@ -269,10 +270,10 @@ export function LocalArtisans() {
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
               <Button size="lg" className="group">
                 <Users className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                Browse All Artisans
+                {t('browseAll')}
               </Button>
               <Button variant="outline" size="lg">
-                Become an Artisan
+                {t('becomeArtisan')}
               </Button>
             </div>
           </div>

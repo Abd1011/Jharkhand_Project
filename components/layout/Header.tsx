@@ -3,22 +3,24 @@
 import { useState, useEffect } from 'react'
 import Link from '@/components/ui/Link'
 import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { Menu, X, MapPin, Calendar, Users, BookOpen, Phone } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { SearchBar } from '@/components/ui/SearchBar'
 
 const navigation = [
-  { name: 'Home', href: '/', icon: null },
-  { name: 'Explore', href: '/explore', icon: MapPin },
-  { name: 'Destinations', href: '/destinations', icon: null },
-  { name: 'Itineraries', href: '/itineraries', icon: Calendar },
-  { name: 'Artisans', href: '/artisans', icon: Users },
-  { name: 'Blog', href: '/blog', icon: BookOpen },
-  { name: 'Contact', href: '/contact', icon: Phone },
+  { key: 'home', href: '/', icon: null },
+  { key: 'explore', href: '/explore', icon: MapPin },
+  { key: 'destinations', href: '/destinations', icon: null },
+  { key: 'itineraries', href: '/itineraries', icon: Calendar },
+  { key: 'artisans', href: '/artisans', icon: Users },
+  { key: 'blog', href: '/blog', icon: BookOpen },
+  { key: 'contact', href: '/contact', icon: Phone },
 ]
 
 export function Header() {
+  const t = useTranslations('navigation')
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const rawPathname = usePathname()
@@ -53,7 +55,7 @@ export function Header() {
               const isActive = pathname === item.href
               return (
                 <Link
-                  key={item.name}
+                  key={item.key}
                   href={item.href}
                   className={`flex items-center space-x-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                     isActive
@@ -62,7 +64,7 @@ export function Header() {
                   }`}
                 >
                   {item.icon && <item.icon className="h-4 w-4" />}
-                  <span>{item.name}</span>
+                  <span>{t(item.key)}</span>
                 </Link>
               )
             })}
@@ -73,7 +75,7 @@ export function Header() {
             <SearchBar />
             <LanguageToggle />
             <Link href="/bookings" className="btn-primary">
-              Book Now
+              {t('bookNow')}
             </Link>
           </div>
 
@@ -95,7 +97,7 @@ export function Header() {
                 const isActive = pathname === item.href
                 return (
                   <Link
-                    key={item.name}
+                    key={item.key}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
                     className={`flex items-center space-x-2 px-3 py-3 rounded-lg text-base font-medium transition-colors duration-200 ${
@@ -105,7 +107,7 @@ export function Header() {
                     }`}
                   >
                     {item.icon && <item.icon className="h-5 w-5" />}
-                    <span>{item.name}</span>
+                    <span>{t(item.key)}</span>
                   </Link>
                 )
               })}
@@ -113,7 +115,7 @@ export function Header() {
                 <div className="flex items-center justify-between">
                   <LanguageToggle />
                   <Link href="/bookings" className="btn-primary">
-                    Book Now
+                    {t('bookNow')}
                   </Link>
                 </div>
               </div>

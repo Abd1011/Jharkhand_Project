@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Calendar, MapPin, Users, Download, Share2, Heart, Clock, Star } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 
 const planningSteps = [
@@ -68,6 +69,7 @@ const sampleItineraries = [
 ]
 
 export function HowToPlan() {
+  const t = useTranslations('planning')
   const [activeStep, setActiveStep] = useState(1)
   const [favorites, setFavorites] = useState<number[]>([])
 
@@ -85,11 +87,10 @@ export function HowToPlan() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
-            How to <span className="text-gradient">Plan Your Trip</span>
+            {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
-            Follow our simple 3-step process to create the perfect Jharkhand adventure 
-            tailored to your preferences and interests.
+            {t('subtitle')}
           </p>
         </div>
 
@@ -109,8 +110,8 @@ export function HowToPlan() {
                 <step.icon className={`h-8 w-8 ${step.color}`} />
               </div>
               <div className="text-4xl font-bold text-neutral-300 mb-4">{step.step}</div>
-              <h3 className="text-xl font-bold text-neutral-900 mb-4">{step.title}</h3>
-              <p className="text-neutral-600 leading-relaxed">{step.description}</p>
+              <h3 className="text-xl font-bold text-neutral-900 mb-4">{t(`step${step.step}`)}</h3>
+              <p className="text-neutral-600 leading-relaxed">{t(`step${step.step}Desc`)}</p>
             </div>
           ))}
         </div>
@@ -119,10 +120,10 @@ export function HowToPlan() {
         <div className="mb-16">
           <div className="text-center mb-12">
             <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-4">
-              Popular Itineraries
+              {t('popularItineraries')}
             </h3>
             <p className="text-lg text-neutral-600">
-              Get inspired by our curated travel plans or create your own
+              {t('getInspired')}
             </p>
           </div>
 
@@ -251,11 +252,11 @@ export function HowToPlan() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
               <Button size="lg" className="group">
-                Create My Itinerary
+                {t('createItinerary')}
                 <Calendar className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform" />
               </Button>
               <Button variant="outline" size="lg">
-                Browse All Itineraries
+                {t('browseAll')}
               </Button>
             </div>
           </div>

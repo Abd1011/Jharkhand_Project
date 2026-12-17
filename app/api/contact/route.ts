@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server'
 import { insertRow, isDatabaseConfigured } from '@/lib/supabase'
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+
+const RATE_LIMIT = 5
+const RATE_WINDOW_MS = 10 * 60 * 1000 // 10 minutes
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -8,6 +12,14 @@ function text(value: unknown, max = 500): string {
 }
 
 export async function POST(request: Request) {
+  const limit = checkRateLimit(`contact:${getClientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many messages. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+    )
+  }
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ error: 'Message service is not configured yet.' }, { status: 503 })
   }

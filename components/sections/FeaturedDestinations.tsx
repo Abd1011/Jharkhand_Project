@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
+import { useTranslations } from 'next-intl'
 import { MapPin, Star, Clock, Users, ArrowRight, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
@@ -647,12 +648,24 @@ const featuredDestinations = [
 ]
 
 export function FeaturedDestinations() {
+  const t = useTranslations('destinations')
+  const tMap = useTranslations('map')
   const [favorites, setFavorites] = useState<number[]>(
     featuredDestinations.filter(d => d.isFavorite).map(d => d.id)
   )
   const [selectedCategory, setSelectedCategory] = useState<string>('All')
 
   const categories = ['All', 'Natural Sites', 'Cultural Heritage', 'Wildlife', 'Adventure']
+  const categoryLabel = (category: string) => {
+    switch (category) {
+      case 'All': return tMap('allCategories')
+      case 'Natural Sites': return tMap('naturalSites')
+      case 'Cultural Heritage': return tMap('culturalHeritage')
+      case 'Wildlife': return tMap('wildlife')
+      case 'Adventure': return tMap('adventure')
+      default: return category
+    }
+  }
   
   const filteredDestinations = selectedCategory === 'All' 
     ? featuredDestinations 
@@ -672,11 +685,10 @@ export function FeaturedDestinations() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
-            Featured <span className="text-gradient">Destinations</span>
+            {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed mb-8">
-            Discover the most captivating places in Jharkhand, from pristine hill stations 
-            to magnificent waterfalls and rich wildlife sanctuaries.
+            {t('subtitle')}
           </p>
           
           {/* Category Filters */}
@@ -691,7 +703,7 @@ export function FeaturedDestinations() {
                     : 'bg-neutral-100 text-neutral-700 hover:bg-primary-50 hover:text-primary-600'
                 }`}
               >
-                {category}
+                {categoryLabel(category)}
               </button>
             ))}
           </div>
@@ -786,10 +798,10 @@ export function FeaturedDestinations() {
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-2xl font-bold text-primary-600">{destination.price}</span>
-                    <span className="text-sm text-neutral-500">/person</span>
+                    <span className="text-sm text-neutral-500">{t('perPerson')}</span>
                   </div>
                   <Button size="sm" className="group">
-                    Explore
+                    {t('explore')}
                     <ArrowRight className="ml-1 h-3 w-3 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </div>
@@ -802,7 +814,7 @@ export function FeaturedDestinations() {
         <div className="text-center">
           <Link href="/destinations">
             <Button variant="outline" size="lg" className="group">
-              View All Destinations
+              {t('viewAll')}
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>
           </Link>

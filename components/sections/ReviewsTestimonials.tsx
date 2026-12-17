@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { Star, Quote, ChevronLeft, ChevronRight, MapPin, Calendar } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 
 // Helper function to ensure consistent date formatting
@@ -88,6 +89,7 @@ const stats = [
 ]
 
 export function ReviewsTestimonials() {
+  const t = useTranslations('testimonials')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
 
@@ -123,11 +125,10 @@ export function ReviewsTestimonials() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
-            What Our <span className="text-gradient">Travelers Say</span>
+            {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
-            Don't just take our word for it. Hear from real travelers who have experienced 
-            the magic of Jharkhand and created unforgettable memories.
+            {t('subtitle')}
           </p>
         </div>
 
@@ -238,7 +239,7 @@ export function ReviewsTestimonials() {
         {/* All Reviews Link */}
         <div className="text-center mt-12">
           <Button variant="outline" size="lg" className="group">
-            Read All Reviews
+            {t('readAllReviews')}
             <ChevronRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
           </Button>
         </div>

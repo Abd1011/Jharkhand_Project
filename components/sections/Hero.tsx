@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Search, MapPin, Calendar, Users, ArrowRight, Play } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { SearchBar } from '@/components/ui/SearchBar'
 import { Button } from '@/components/ui/Button'
 
@@ -31,6 +32,7 @@ const quickStats = [
 ]
 
 export function Hero() {
+  const t = useTranslations('hero')
   const [currentImage, setCurrentImage] = useState(0)
   const [isVideoPlaying, setIsVideoPlaying] = useState(false)
 
@@ -76,20 +78,18 @@ export function Hero() {
 
           {/* Main Heading */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            Explore the{' '}
-            <span className="text-gradient">Heart of India</span>
+            {t('title')}
           </h1>
 
           {/* Subtitle */}
           <p className="text-xl md:text-2xl text-neutral-200 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Immerse yourself in pristine natural beauty, rich tribal culture, 
-            and authentic experiences that will leave you spellbound.
+            {t('subtitle')}
           </p>
 
           {/* Search Bar */}
           <div className="max-w-2xl mx-auto mb-12">
             <SearchBar 
-              placeholder="Where would you like to explore in Jharkhand?"
+              placeholder={t('searchPlaceholder')}
               className="w-full"
             />
           </div>
@@ -97,12 +97,12 @@ export function Hero() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 mb-16">
             <Button size="lg" className="group">
-              Start Your Journey
+              {t('startJourney')}
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button variant="outline" size="lg" className="group">
               <Play className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-              Watch Our Story
+              {t('watchStory')}
             </Button>
           </div>
 
