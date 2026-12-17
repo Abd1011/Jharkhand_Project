@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { 
   BarChart3, 
   Users, 
@@ -14,13 +14,12 @@ import {
   Search,
   Filter,
   Download,
-  Upload,
   Calendar,
   DollarSign,
   TrendingUp,
   UserCheck,
-  Globe,
-  BookOpen
+  LogOut,
+  Mail
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
@@ -31,12 +30,38 @@ const stats = [
   { title: 'Destinations', value: '45', change: '+3', icon: MapPin, color: 'text-orange-600' }
 ]
 
-const recentBookings = [
-  { id: 'BK001', name: 'Priya Sharma', package: 'Nature Trail', date: '2024-03-15', status: 'Confirmed', amount: '₹15,000' },
-  { id: 'BK002', name: 'Rajesh Kumar', package: 'Cultural Heritage', date: '2024-03-14', status: 'Pending', amount: '₹22,000' },
-  { id: 'BK003', name: 'Amit Singh', package: 'Adventure Expedition', date: '2024-03-13', status: 'Confirmed', amount: '₹18,500' },
-  { id: 'BK004', name: 'Sunita Devi', package: 'Custom Tour', date: '2024-03-12', status: 'Cancelled', amount: '₹25,000' }
-]
+type Booking = {
+  id: string
+  created_at: string
+  first_name: string
+  last_name: string
+  email: string
+  phone: string
+  nationality: string
+  package: string
+  accommodation: string | null
+  start_date: string
+  end_date: string
+  group_size: number
+  special_requirements: string | null
+  status: string
+}
+
+type Message = {
+  id: string
+  created_at: string
+  name: string
+  email: string
+  phone: string | null
+  inquiry_type: string
+  subject: string
+  message: string
+  travel_dates: string | null
+  group_size: string | null
+  budget: string | null
+  preferred_contact: string | null
+  status: string
+}
 
 const recentPosts = [
   { id: 'P001', title: 'Hidden Waterfalls of Jharkhand', author: 'Priya Sharma', date: '2024-03-15', views: 1250, status: 'Published' },
@@ -53,10 +78,50 @@ const recentArtisans = [
 export function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview')
   const [searchQuery, setSearchQuery] = useState('')
+  const [bookings, setBookings] = useState<Booking[]>([])
+  const [messages, setMessages] = useState<Message[]>([])
+  const [loadingData, setLoadingData] = useState(true)
+
+  useEffect(() => {
+    let active = true
+    const load = async () => {
+      try {
+        const [bookingsRes, messagesRes] = await Promise.all([
+          fetch('/api/admin/bookings/'),
+          fetch('/api/admin/messages/'),
+        ])
+        const bookingsData = bookingsRes.ok ? await bookingsRes.json() : { bookings: [] }
+        const messagesData = messagesRes.ok ? await messagesRes.json() : { messages: [] }
+        if (!active) return
+        setBookings(Array.isArray(bookingsData.bookings) ? bookingsData.bookings : [])
+        setMessages(Array.isArray(messagesData.messages) ? messagesData.messages : [])
+      } catch {
+        // Keep empty lists when the request fails
+      } finally {
+        if (active) setLoadingData(false)
+      }
+    }
+    load()
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const handleLogout = async () => {
+    await fetch('/api/admin/logout/', { method: 'POST' })
+    window.location.reload()
+  }
+
+  const liveStats = stats.map((stat) =>
+    stat.title === 'Bookings'
+      ? { ...stat, value: String(bookings.length), change: `${messages.length} messages` }
+      : stat
+  )
 
   const tabs = [
     { id: 'overview', name: 'Overview', icon: BarChart3 },
     { id: 'bookings', name: 'Bookings', icon: Calendar },
+    { id: 'messages', name: 'Messages', icon: Mail },
     { id: 'content', name: 'Content', icon: FileText },
     { id: 'artisans', name: 'Artisans', icon: Users },
     { id: 'destinations', name: 'Destinations', icon: MapPin },
@@ -86,6 +151,10 @@ export function AdminDashboard() {
             <Plus className="mr-2 h-4 w-4" />
             Add New
           </Button>
+          <Button variant="outline" onClick={handleLogout}>
+            <LogOut className="mr-2 h-4 w-4" />
+            Log out
+          </Button>
         </div>
       </div>
 
@@ -114,7 +183,7 @@ export function AdminDashboard() {
         <div className="space-y-8">
           {/* Stats Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {stats.map((stat, index) => (
+            {liveStats.map((stat, index) => (
               <div key={index} className="card p-6">
                 <div className="flex items-center justify-between">
                   <div>
@@ -142,24 +211,28 @@ export function AdminDashboard() {
                 <Button variant="outline" size="sm">View All</Button>
               </div>
               <div className="space-y-3">
-                {recentBookings.map((booking) => (
-                  <div key={booking.id} className="flex items-center justify-between p-3 bg-neutral-50 rounded-lg">
-                    <div>
-                      <p className="font-medium text-neutral-900">{booking.name}</p>
-                      <p className="text-sm text-neutral-600">{booking.package}</p>
+                {loadingData ? (
+                  <p className="text-sm text-neutral-500">Loading bookings...</p>
+                ) : bookings.length === 0 ? (
+                  <p className="text-sm text-neutral-500">No bookings yet.</p>
+                ) : (
+                  bookings.slice(0, 4).map((booking) => (
+                    <div key={booking.id} className="flex items-center justify-between p-3 bg-neutral-50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-neutral-900">{booking.first_name} {booking.last_name}</p>
+                        <p className="text-sm text-neutral-600">{booking.package}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm font-medium text-neutral-900">{booking.group_size} people</p>
+                        <span className={`text-xs px-2 py-1 rounded-full ${
+                          booking.status === 'new' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'
+                        }`}>
+                          {booking.status}
+                        </span>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <p className="text-sm font-medium text-neutral-900">{booking.amount}</p>
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        booking.status === 'Confirmed' ? 'bg-green-100 text-green-800' :
-                        booking.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-red-100 text-red-800'
-                      }`}>
-                        {booking.status}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </div>
 
@@ -217,45 +290,83 @@ export function AdminDashboard() {
                     <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Booking ID</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Customer</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Package</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Date</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Amount</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Travel Dates</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Travellers</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Actions</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Contact</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-200">
-                  {recentBookings.map((booking) => (
-                    <tr key={booking.id} className="hover:bg-neutral-50">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">{booking.id}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-900">{booking.name}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600">{booking.package}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600">{booking.date}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-900">{booking.amount}</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`text-xs px-2 py-1 rounded-full ${
-                          booking.status === 'Confirmed' ? 'bg-green-100 text-green-800' :
-                          booking.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
-                          'bg-red-100 text-red-800'
-                        }`}>
-                          {booking.status}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                        <div className="flex space-x-2">
-                          <button className="text-primary-600 hover:text-primary-900">
-                            <Eye className="h-4 w-4" />
-                          </button>
-                          <button className="text-neutral-600 hover:text-neutral-900">
-                            <Edit className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </td>
+                  {loadingData ? (
+                    <tr>
+                      <td colSpan={7} className="px-6 py-4 text-sm text-neutral-500">Loading bookings...</td>
                     </tr>
-                  ))}
+                  ) : bookings.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="px-6 py-4 text-sm text-neutral-500">No bookings yet.</td>
+                    </tr>
+                  ) : (
+                    bookings.map((booking) => (
+                      <tr key={booking.id} className="hover:bg-neutral-50">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">{booking.id.slice(0, 8).toUpperCase()}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-900">{booking.first_name} {booking.last_name}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600">{booking.package}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600">{booking.start_date} to {booking.end_date}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-900">{booking.group_size}</td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className={`text-xs px-2 py-1 rounded-full ${
+                            booking.status === 'new' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'
+                          }`}>
+                            {booking.status}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600">
+                          <div>{booking.email}</div>
+                          <div className="text-xs text-neutral-500">{booking.phone}</div>
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Messages Tab */}
+      {activeTab === 'messages' && (
+        <div className="space-y-6">
+          <h2 className="text-xl font-semibold text-neutral-900">Messages</h2>
+
+          {loadingData ? (
+            <p className="text-sm text-neutral-500">Loading messages...</p>
+          ) : messages.length === 0 ? (
+            <p className="text-sm text-neutral-500">No messages yet.</p>
+          ) : (
+            <div className="space-y-4">
+              {messages.map((message) => (
+                <div key={message.id} className="card p-6">
+                  <div className="flex items-start justify-between mb-2 gap-4">
+                    <div>
+                      <h3 className="font-semibold text-neutral-900">{message.subject}</h3>
+                      <p className="text-sm text-neutral-600">
+                        {message.name} · {message.email}{message.phone ? ` · ${message.phone}` : ''}
+                      </p>
+                    </div>
+                    <span className="text-xs text-neutral-500 whitespace-nowrap">
+                      {new Date(message.created_at).toLocaleDateString()}
+                    </span>
+                  </div>
+                  <p className="text-sm text-neutral-700 whitespace-pre-wrap">{message.message}</p>
+                  <p className="text-xs text-neutral-500 mt-3">
+                    Type: {message.inquiry_type}
+                    {message.preferred_contact ? ` · Prefers: ${message.preferred_contact}` : ''}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

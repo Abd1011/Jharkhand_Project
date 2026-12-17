@@ -22,10 +22,10 @@ export function LanguageToggle() {
   const handleLanguageChange = (lang: typeof languages[0]) => {
     setIsOpen(false)
     
-    // Remove the current locale from the pathname
-    const pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/'
+    // Remove the current locale prefix from the pathname, if present
+    const pathWithoutLocale = pathname.replace(/^\/(en|hi)(?=\/|$)/, '') || '/'
     
-    // Navigate to the new locale
+    // Navigate to the same page in the new locale
     router.push(`/${lang.code}${pathWithoutLocale}`)
   }
 

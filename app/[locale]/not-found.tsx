@@ -1,5 +1,4 @@
-import Link from 'next/link'
-import { useTranslations } from 'next-intl'
+import Link from '@/components/ui/Link'
 
 export default function NotFound() {
   return (

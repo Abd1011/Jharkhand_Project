@@ -1,7 +1,10 @@
+import { unstable_setRequestLocale } from 'next-intl/server'
 import { ItineraryBuilder } from '@/components/pages/ItineraryBuilder'
 import { SavedItineraries } from '@/components/pages/SavedItineraries'
 
-export default function ItinerariesPage() {
+export default function ItinerariesPage({ params: { locale } }: { params: { locale: string } }) {
+  unstable_setRequestLocale(locale)
+
   return (
     <div className="min-h-screen pt-16 lg:pt-20">
       <div className="container-custom py-8">

@@ -1,3 +1,4 @@
+import { unstable_setRequestLocale } from 'next-intl/server'
 import { Hero } from '@/components/sections/Hero'
 import { FeaturedDestinations } from '@/components/sections/FeaturedDestinations'
 import dynamic from 'next/dynamic'
@@ -36,7 +37,9 @@ const NewsletterCTA = dynamic(() => import('@/components/sections/NewsletterCTA'
   loading: () => <LoadingSkeleton className="h-32" />
 })
 
-export default function HomePage() {
+export default function HomePage({ params: { locale } }: { params: { locale: string } }) {
+  unstable_setRequestLocale(locale)
+
   return (
     <div className="min-h-screen">
       <Hero />

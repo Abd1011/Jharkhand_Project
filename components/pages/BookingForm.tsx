@@ -83,6 +83,8 @@ export function BookingForm() {
   const [currentStep, setCurrentStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [bookingRef, setBookingRef] = useState('')
 
   const handleInputChange = (field: string, value: any) => {
     setFormData(prev => ({
@@ -145,12 +147,28 @@ export function BookingForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    setIsSubmitted(true)
-    setIsSubmitting(false)
+    setSubmitError('')
+
+    try {
+      const res = await fetch('/api/bookings/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        setSubmitError(data.error || 'Could not save your booking. Please try again.')
+        return
+      }
+
+      setBookingRef(data.reference || '')
+      setIsSubmitted(true)
+    } catch {
+      setSubmitError('Network error. Please check your connection and try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const nextStep = () => {
@@ -179,8 +197,8 @@ export function BookingForm() {
           and get back to you within 24 hours with a detailed itinerary and pricing.
         </p>
         <div className="space-y-2 text-sm text-neutral-500">
-          <p>Booking Reference: #JH2024001</p>
-          <p>Confirmation email sent to: {formData.email}</p>
+          {bookingRef && <p>Booking Reference: #{bookingRef}</p>}
+          <p>We will contact you at: {formData.email}</p>
         </div>
         <Button 
           onClick={() => setIsSubmitted(false)}
@@ -496,6 +514,12 @@ export function BookingForm() {
               </div>
             </div>
           </div>
+        )}
+
+        {submitError && (
+          <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3">
+            {submitError}
+          </p>
         )}
 
         {/* Navigation Buttons */}

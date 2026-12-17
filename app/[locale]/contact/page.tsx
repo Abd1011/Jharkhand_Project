@@ -1,7 +1,10 @@
+import { unstable_setRequestLocale } from 'next-intl/server'
 import { ContactForm } from '@/components/pages/ContactForm'
 import { ContactInfo } from '@/components/pages/ContactInfo'
 
-export default function ContactPage() {
+export default function ContactPage({ params: { locale } }: { params: { locale: string } }) {
+  unstable_setRequestLocale(locale)
+
   return (
     <div className="min-h-screen pt-16 lg:pt-20">
       <div className="container-custom py-8">

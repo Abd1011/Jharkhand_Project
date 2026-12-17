@@ -1,8 +1,11 @@
+import { unstable_setRequestLocale } from 'next-intl/server'
 import { ExploreMap } from '@/components/pages/ExploreMap'
 import { SearchFilters } from '@/components/pages/SearchFilters'
 import { DestinationsList } from '@/components/pages/DestinationsList'
 
-export default function ExplorePage() {
+export default function ExplorePage({ params: { locale } }: { params: { locale: string } }) {
+  unstable_setRequestLocale(locale)
+
   return (
     <div className="min-h-screen pt-16 lg:pt-20">
       <div className="container-custom py-8">

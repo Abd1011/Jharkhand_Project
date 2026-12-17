@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Linkedin, Mail, Twitter } from 'lucide-react'
+import Link from '@/components/ui/Link'
 
 const teamMembers = [
   {
@@ -128,18 +129,18 @@ export function TeamSection() {
               We're always looking for dedicated individuals to join our team.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-              <a
+              <Link
                 href="/careers"
                 className="btn-primary"
               >
                 View Open Positions
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/contact"
                 className="btn-outline"
               >
                 Contact Us
-              </a>
+              </Link>
             </div>
           </div>
         </div>

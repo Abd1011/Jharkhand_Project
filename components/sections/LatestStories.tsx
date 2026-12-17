@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { Calendar, User, Clock, ArrowRight, Heart, Share2, Tag } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 

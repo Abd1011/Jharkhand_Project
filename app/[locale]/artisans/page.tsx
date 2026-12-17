@@ -1,7 +1,10 @@
+import { unstable_setRequestLocale } from 'next-intl/server'
 import { ArtisansGrid } from '@/components/pages/ArtisansGrid'
 import { ArtisansFilters } from '@/components/pages/ArtisansFilters'
 
-export default function ArtisansPage() {
+export default function ArtisansPage({ params: { locale } }: { params: { locale: string } }) {
+  unstable_setRequestLocale(locale)
+
   return (
     <div className="min-h-screen pt-16 lg:pt-20">
       <div className="container-custom py-8">

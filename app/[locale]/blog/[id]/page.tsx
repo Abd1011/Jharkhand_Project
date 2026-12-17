@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
+import { unstable_setRequestLocale } from 'next-intl/server'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { Calendar, User, Clock, ArrowLeft, Heart, Share2, Tag, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
@@ -119,7 +120,16 @@ interface BlogPageProps {
   }
 }
 
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ id: String(post.id) }))
+}
+
+// Unknown ids return a static 404 from the CDN instead of calling a function
+export const dynamicParams = false
+
 export default function BlogPage({ params }: BlogPageProps) {
+  unstable_setRequestLocale(params.locale)
+
   const post = blogPosts.find(p => p.id === parseInt(params.id))
 
   if (!post) {
@@ -141,7 +151,7 @@ export default function BlogPage({ params }: BlogPageProps) {
         
         {/* Back Button */}
         <div className="absolute top-6 left-6">
-          <Link href={`/${params.locale}/blog`}>
+          <Link href="/blog">
             <Button variant="outline" className="bg-white/90 backdrop-blur-sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Blog
@@ -285,7 +295,7 @@ export default function BlogPage({ params }: BlogPageProps) {
               <h3 className="text-xl font-bold text-neutral-900 mb-4">Related Posts</h3>
               <div className="space-y-4">
                 {blogPosts.filter(p => p.id !== post.id).slice(0, 3).map((relatedPost) => (
-                  <Link key={relatedPost.id} href={`/${params.locale}/blog/${relatedPost.id}`} className="block group">
+                  <Link key={relatedPost.id} href={`/blog/${relatedPost.id}`} className="block group">
                     <div className="flex gap-3">
                       <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
                         <Image

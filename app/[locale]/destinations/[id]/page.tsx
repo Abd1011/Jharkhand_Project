@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
+import { unstable_setRequestLocale } from 'next-intl/server'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { MapPin, Star, Clock, Users, ArrowLeft, Heart, Share2, Calendar, Phone, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
@@ -79,7 +80,16 @@ interface DestinationPageProps {
   }
 }
 
+export function generateStaticParams() {
+  return destinations.map((destination) => ({ id: String(destination.id) }))
+}
+
+// Unknown ids return a static 404 from the CDN instead of calling a function
+export const dynamicParams = false
+
 export default function DestinationPage({ params }: DestinationPageProps) {
+  unstable_setRequestLocale(params.locale)
+
   const destination = destinations.find(d => d.id === parseInt(params.id))
 
   if (!destination) {
@@ -101,7 +111,7 @@ export default function DestinationPage({ params }: DestinationPageProps) {
         
         {/* Back Button */}
         <div className="absolute top-6 left-6">
-          <Link href={`/${params.locale}/destinations`}>
+          <Link href="/destinations">
             <Button variant="outline" className="bg-white/90 backdrop-blur-sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Destinations

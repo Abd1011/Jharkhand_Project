@@ -1,9 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, MapPin, Calendar, Users, BookOpen, Phone, Globe } from 'lucide-react'
+import { Menu, X, MapPin, Calendar, Users, BookOpen, Phone } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { SearchBar } from '@/components/ui/SearchBar'
@@ -21,7 +21,9 @@ const navigation = [
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const pathname = usePathname()
+  const rawPathname = usePathname()
+  // Remove the locale prefix so the active link works in every language
+  const pathname = rawPathname.replace(/^\/(en|hi)(?=\/|$)/, '').replace(/\/$/, '') || '/'
 
   useEffect(() => {
     const handleScroll = () => {
