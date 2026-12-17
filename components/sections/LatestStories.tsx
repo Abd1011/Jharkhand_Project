@@ -6,6 +6,7 @@ import Link from '@/components/ui/Link'
 import { Calendar, User, Clock, ArrowRight, Heart, Share2, Tag } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
+import { blogPosts } from '@/lib/data/blog'
 
 // Helper function to format dates consistently
 const formatDate = (dateString: string) => {
@@ -17,72 +18,7 @@ const formatDate = (dateString: string) => {
   })
 }
 
-const blogPosts = [
-  {
-    id: 1,
-    title: 'Discovering the Hidden Waterfalls of Jharkhand',
-    excerpt: 'A journey through the lesser-known cascades that showcase the raw beauty of nature in its purest form.',
-    content: 'Jharkhand is home to some of the most spectacular waterfalls in India, many of which remain hidden from the typical tourist trail...',
-    author: 'Priya Sharma',
-    authorImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
-    publishDate: '2024-03-15',
-    readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    category: 'Nature',
-    tags: ['Waterfalls', 'Adventure', 'Photography'],
-    likes: 124,
-    isLiked: false,
-    isFeatured: true
-  },
-  {
-    id: 2,
-    title: 'Tribal Art and Culture: A Living Heritage',
-    excerpt: 'Exploring the rich traditions and artistic expressions of Jharkhand\'s indigenous communities.',
-    content: 'The tribal communities of Jharkhand have preserved their unique cultural heritage for centuries...',
-    author: 'Rajesh Kumar',
-    authorImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
-    publishDate: '2024-03-12',
-    readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    category: 'Culture',
-    tags: ['Tribal Culture', 'Art', 'Heritage'],
-    likes: 89,
-    isLiked: true,
-    isFeatured: false
-  },
-  {
-    id: 3,
-    title: 'Wildlife Photography in Hazaribagh National Park',
-    excerpt: 'Tips and techniques for capturing the incredible wildlife that calls Jharkhand home.',
-    content: 'Hazaribagh National Park offers photographers a unique opportunity to capture India\'s diverse wildlife...',
-    author: 'Amit Singh',
-    authorImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
-    publishDate: '2024-03-10',
-    readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    category: 'Wildlife',
-    tags: ['Photography', 'Wildlife', 'Safari'],
-    likes: 156,
-    isLiked: false,
-    isFeatured: false
-  },
-  {
-    id: 4,
-    title: 'Sustainable Tourism: Preserving Jharkhand\'s Natural Beauty',
-    excerpt: 'How responsible travel practices help protect the environment and support local communities.',
-    content: 'Sustainable tourism is not just a trend; it\'s a necessity for preserving the natural beauty of places like Jharkhand...',
-    author: 'Dr. Sunita Devi',
-    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
-    publishDate: '2024-03-08',
-    readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    category: 'Sustainability',
-    tags: ['Eco-tourism', 'Conservation', 'Community'],
-    likes: 203,
-    isLiked: true,
-    isFeatured: false
-  }
-]
+
 
 const categories = [
   { id: 'all', name: 'All Stories', count: 24 },

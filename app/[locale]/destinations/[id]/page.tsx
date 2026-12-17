@@ -4,81 +4,7 @@ import Image from 'next/image'
 import Link from '@/components/ui/Link'
 import { MapPin, Star, Clock, Users, ArrowLeft, Heart, Share2, Calendar, Phone, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-
-// This would typically come from a database or API
-const destinations = [
-  // Natural Sites
-  {
-    id: 1,
-    name: 'Netarhat',
-    category: 'Natural Sites',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-    rating: 4.8,
-    reviews: 124,
-    duration: '2-3 days',
-    groupSize: '2-6 people',
-    price: '₹8,500',
-    description: 'Known as the "Queen of Chotanagpur", Netarhat offers breathtaking sunrise views and cool climate.',
-    highlights: ['Sunrise Point', 'Mughal Garden', 'Pine Forest', 'Local Tribes'],
-    isFavorite: false,
-    detailedDescription: `Netarhat, often referred to as the "Queen of Chotanagpur", is a picturesque hill station located at an altitude of 3,700 feet above sea level. This charming destination offers a perfect escape from the hustle and bustle of city life with its cool climate, lush green forests, and breathtaking panoramic views.
-
-The town is famous for its spectacular sunrise and sunset views, which can be enjoyed from various viewpoints scattered across the hills. The Mughal Garden, with its well-manicured lawns and colorful flower beds, provides a serene environment for relaxation and photography.
-
-Netarhat is surrounded by dense pine forests that create a peaceful atmosphere and offer excellent opportunities for nature walks and bird watching. The local tribal communities add to the cultural richness of the area, and visitors can experience their traditional way of life and handicrafts.
-
-The best time to visit Netarhat is from October to March when the weather is pleasant and the views are crystal clear. The hill station offers various accommodation options ranging from budget hotels to luxury resorts, making it accessible to all types of travelers.`,
-    bestTimeToVisit: 'October to March',
-    howToReach: 'By road from Ranchi (156 km), nearest railway station is Ranchi, nearest airport is Birsa Munda Airport, Ranchi',
-    nearbyAttractions: ['Betla National Park', 'Hazaribagh', 'Ranchi', 'Deoghar'],
-    activities: ['Sunrise/Sunset Viewing', 'Nature Walks', 'Photography', 'Tribal Culture Experience', 'Bird Watching'],
-    accommodation: ['Netarhat Hill Resort', 'Pine View Hotel', 'Hill Top Guest House', 'Nature Camp'],
-    contactInfo: {
-      phone: '+91-XXXX-XXXXXX',
-      email: 'info@netarhattourism.com',
-      website: 'www.netarhattourism.com'
-    }
-  },
-  {
-    id: 2,
-    name: 'Betalghat Waterfall',
-    category: 'Natural Sites',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-    rating: 4.6,
-    reviews: 89,
-    duration: '1 day',
-    groupSize: '1-4 people',
-    price: '₹3,200',
-    description: 'A magnificent waterfall cascading through rocky terrain, perfect for nature lovers and photographers.',
-    highlights: ['Waterfall View', 'Rock Climbing', 'Nature Photography', 'Picnic Spot'],
-    isFavorite: true,
-    detailedDescription: `Betalghat Waterfall is one of the most spectacular natural attractions in Jharkhand, cascading down from a height of approximately 400 feet through rugged rocky terrain. The waterfall is surrounded by dense forests and offers a mesmerizing sight as the water plunges into a natural pool below.
-
-The area around Betalghat is rich in biodiversity, with various species of birds and butterflies making it a paradise for nature enthusiasts and photographers. The rocky cliffs surrounding the waterfall provide excellent opportunities for rock climbing and adventure activities.
-
-The waterfall is most impressive during the monsoon season (July to September) when the water flow is at its peak. However, it remains accessible and beautiful throughout the year, with each season offering a different perspective of its natural beauty.
-
-Visitors can enjoy a refreshing dip in the natural pool at the base of the waterfall, though caution is advised during the monsoon season when the water flow is strong. The surrounding area is perfect for picnics and nature walks, making it an ideal destination for families and adventure seekers alike.`,
-    bestTimeToVisit: 'July to March',
-    howToReach: 'By road from Ranchi (45 km), nearest railway station is Ranchi, nearest airport is Birsa Munda Airport, Ranchi',
-    nearbyAttractions: ['Dassam Falls', 'Jonha Falls', 'Ranchi', 'Hazaribagh'],
-    activities: ['Waterfall Photography', 'Rock Climbing', 'Nature Walks', 'Swimming', 'Picnic'],
-    accommodation: ['Ranchi Hotels', 'Hazaribagh Hotels', 'Local Guest Houses'],
-    contactInfo: {
-      phone: '+91-XXXX-XXXXXX',
-      email: 'info@betalghatfalls.com',
-      website: 'www.betalghatfalls.com'
-    }
-  }
-  // Add more destinations as needed
-]
-
-interface DestinationPageProps {
-  params: {
-    id: string
-    locale: string
-  }
-}
+import { destinations, destinationDetails, getDestination } from '@/lib/data/destinations'
 
 export function generateStaticParams() {
   return destinations.map((destination) => ({ id: String(destination.id) }))
@@ -87,14 +13,28 @@ export function generateStaticParams() {
 // Unknown ids return a static 404 from the CDN instead of calling a function
 export const dynamicParams = false
 
+interface DestinationPageProps {
+  params: {
+    id: string
+    locale: string
+  }
+}
+
 export default function DestinationPage({ params }: DestinationPageProps) {
   unstable_setRequestLocale(params.locale)
 
-  const destination = destinations.find(d => d.id === parseInt(params.id))
+  const destination = getDestination(parseInt(params.id, 10))
 
   if (!destination) {
     notFound()
   }
+
+  const detail = destinationDetails[destination.id] || {}
+  const activities = detail.activities || destination.highlights
+  const nearbyAttractions = detail.nearbyAttractions || destination.highlights
+  const bestTimeToVisit = detail.bestTimeToVisit || 'October to March'
+  const howToReach = detail.howToReach || 'Reach Ranchi by train or air, then continue by road. Contact us for route help.'
+  const detailedDescription = detail.detailedDescription || destination.description
 
   return (
     <div className="min-h-screen bg-neutral-50">
@@ -153,7 +93,7 @@ export default function DestinationPage({ params }: DestinationPageProps) {
             <div className="card p-8">
               <h2 className="text-3xl font-bold text-neutral-900 mb-6">Overview</h2>
               <p className="text-neutral-700 leading-relaxed text-lg">
-                {destination.detailedDescription}
+                {detailedDescription}
               </p>
             </div>
 
@@ -174,7 +114,7 @@ export default function DestinationPage({ params }: DestinationPageProps) {
             <div className="card p-8">
               <h2 className="text-3xl font-bold text-neutral-900 mb-6">Activities</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {destination.activities.map((activity, index) => (
+                {activities.map((activity, index) => (
                   <div key={index} className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-secondary-500 rounded-full" />
                     <span className="text-neutral-700">{activity}</span>
@@ -187,7 +127,7 @@ export default function DestinationPage({ params }: DestinationPageProps) {
             <div className="card p-8">
               <h2 className="text-3xl font-bold text-neutral-900 mb-6">Nearby Attractions</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {destination.nearbyAttractions.map((attraction, index) => (
+                {nearbyAttractions.map((attraction, index) => (
                   <Link key={index} href="#" className="flex items-center gap-3 hover:text-primary-600 transition-colors">
                     <MapPin className="h-4 w-4 text-primary-500" />
                     <span className="text-neutral-700">{attraction}</span>
@@ -219,7 +159,7 @@ export default function DestinationPage({ params }: DestinationPageProps) {
                 </div>
                 <div className="flex items-center gap-3">
                   <Calendar className="h-5 w-5 text-primary-500" />
-                  <span className="text-neutral-700">Best time: {destination.bestTimeToVisit}</span>
+                  <span className="text-neutral-700">Best time: {bestTimeToVisit}</span>
                 </div>
               </div>
 
@@ -246,31 +186,37 @@ export default function DestinationPage({ params }: DestinationPageProps) {
               <div className="space-y-4">
                 <div>
                   <h4 className="font-semibold text-neutral-900 mb-2">How to Reach</h4>
-                  <p className="text-sm text-neutral-600">{destination.howToReach}</p>
+                  <p className="text-sm text-neutral-600">{howToReach}</p>
                 </div>
                 <div>
                   <h4 className="font-semibold text-neutral-900 mb-2">Best Time to Visit</h4>
-                  <p className="text-sm text-neutral-600">{destination.bestTimeToVisit}</p>
+                  <p className="text-sm text-neutral-600">{bestTimeToVisit}</p>
                 </div>
               </div>
             </div>
 
             {/* Contact Info */}
             <div className="card p-6">
-              <h3 className="text-xl font-bold text-neutral-900 mb-4">Contact Information</h3>
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 text-primary-500" />
-                  <span className="text-sm text-neutral-600">{destination.contactInfo.phone}</span>
+              <h3 className="text-xl font-bold text-neutral-900 mb-4">Need Help Planning?</h3>
+              {detail.contactInfo ? (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 text-primary-500" />
+                    <span className="text-sm text-neutral-600">{detail.contactInfo.phone}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 text-primary-500" />
+                    <span className="text-sm text-neutral-600">{detail.contactInfo.email}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm text-neutral-600">{detail.contactInfo.website}</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-primary-500" />
-                  <span className="text-sm text-neutral-600">{destination.contactInfo.email}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-sm text-neutral-600">{destination.contactInfo.website}</span>
-                </div>
-              </div>
+              ) : (
+                <p className="text-sm text-neutral-600">
+                  Use our <Link href="/contact" className="text-primary-600 underline">contact page</Link> for help with routes, stays, and local guides.
+                </p>
+              )}
             </div>
           </div>
         </div>

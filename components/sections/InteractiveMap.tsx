@@ -5,6 +5,23 @@ import Link from '@/components/ui/Link'
 import { MapPin, Navigation, Filter, Layers, Search } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
+import { getDestinationByName, type Destination } from '@/lib/data/destinations'
+
+const featuredLocationNames = [
+  'Netarhat',
+  'Betalghat Waterfall',
+  'Hazaribagh National Park',
+  'Jagannath Temple',
+]
+
+const featuredLocations = featuredLocationNames
+  .map((name) => getDestinationByName(name))
+  .filter((destination): destination is Destination => Boolean(destination))
+  .map((destination) => ({
+    ...destination,
+    category: destination.mapCategory || 'natural',
+    type: destination.type || destination.category,
+  }))
 
 const mapCategories = [
   { id: 'all', name: 'All', count: 45, color: 'bg-primary-500' },
@@ -14,52 +31,6 @@ const mapCategories = [
   { id: 'adventure', name: 'Adventure', count: 7, color: 'bg-red-500' }
 ]
 
-const featuredLocations = [
-  {
-    id: 1,
-    name: 'Netarhat',
-    type: 'Hill Station',
-    category: 'natural',
-    coordinates: { lat: 23.5, lng: 84.2 },
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.8,
-    distance: '120 km from Ranchi',
-    description: 'Queen of Chotanagpur with breathtaking sunrise views'
-  },
-  {
-    id: 2,
-    name: 'Betalghat Waterfall',
-    type: 'Waterfall',
-    category: 'natural',
-    coordinates: { lat: 24.1, lng: 85.3 },
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.6,
-    distance: '85 km from Ranchi',
-    description: 'Magnificent waterfall cascading through rocky terrain'
-  },
-  {
-    id: 3,
-    name: 'Hazaribagh National Park',
-    type: 'Wildlife Sanctuary',
-    category: 'wildlife',
-    coordinates: { lat: 23.9, lng: 85.4 },
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.7,
-    distance: '95 km from Ranchi',
-    description: 'Home to diverse wildlife including tigers and leopards'
-  },
-  {
-    id: 4,
-    name: 'Jagannath Temple',
-    type: 'Temple',
-    category: 'cultural',
-    coordinates: { lat: 23.3, lng: 85.3 },
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.5,
-    distance: 'In Ranchi',
-    description: 'Ancient temple with beautiful architecture and spiritual significance'
-  }
-]
 
 export function InteractiveMap() {
   const t = useTranslations('map')

@@ -3,81 +3,26 @@
 import { useState, useEffect } from 'react'
 import { MapPin, Navigation, Layers, Filter, Search, ZoomIn, ZoomOut } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { getDestinationByName, type Destination } from '@/lib/data/destinations'
 
-const mapDestinations = [
-  {
-    id: 1,
-    name: 'Netarhat',
-    type: 'Hill Station',
-    coordinates: { lat: 23.5, lng: 84.2 },
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.8,
-    distance: '120 km from Ranchi',
-    description: 'Queen of Chotanagpur with breathtaking sunrise views',
-    category: 'natural',
-    isPopular: true
-  },
-  {
-    id: 2,
-    name: 'Betalghat Waterfall',
-    type: 'Waterfall',
-    coordinates: { lat: 24.1, lng: 85.3 },
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.6,
-    distance: '85 km from Ranchi',
-    description: 'Magnificent waterfall cascading through rocky terrain',
-    category: 'natural',
-    isPopular: false
-  },
-  {
-    id: 3,
-    name: 'Hazaribagh National Park',
-    type: 'Wildlife Sanctuary',
-    coordinates: { lat: 23.9, lng: 85.4 },
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.7,
-    distance: '95 km from Ranchi',
-    description: 'Home to diverse wildlife including tigers and leopards',
-    category: 'wildlife',
-    isPopular: true
-  },
-  {
-    id: 4,
-    name: 'Jagannath Temple',
-    type: 'Temple',
-    coordinates: { lat: 23.3, lng: 85.3 },
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.5,
-    distance: 'In Ranchi',
-    description: 'Ancient temple with beautiful architecture',
-    category: 'cultural',
-    isPopular: false
-  },
-  {
-    id: 5,
-    name: 'Dassam Falls',
-    type: 'Waterfall',
-    coordinates: { lat: 23.4, lng: 85.5 },
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.4,
-    distance: '40 km from Ranchi',
-    description: 'Beautiful waterfall perfect for picnics',
-    category: 'natural',
-    isPopular: false
-  },
-  {
-    id: 6,
-    name: 'Palamau Tiger Reserve',
-    type: 'Wildlife Reserve',
-    coordinates: { lat: 24.0, lng: 84.0 },
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.6,
-    distance: '180 km from Ranchi',
-    description: 'One of the oldest tiger reserves in India',
-    category: 'wildlife',
-    isPopular: true
-  }
+const mapDestinationNames = [
+  'Netarhat',
+  'Betalghat Waterfall',
+  'Hazaribagh National Park',
+  'Jagannath Temple',
+  'Dassam Falls',
+  'Palamau Tiger Reserve',
 ]
+
+const mapDestinations = mapDestinationNames
+  .map((name) => getDestinationByName(name))
+  .filter((destination): destination is Destination => Boolean(destination))
+  .map((destination) => ({
+    ...destination,
+    category: destination.mapCategory || 'natural',
+    type: destination.type || destination.category,
+  }))
+
 
 const mapCategories = [
   { id: 'all', name: 'All', count: 45, color: 'bg-primary-500' },

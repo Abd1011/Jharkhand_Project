@@ -5,99 +5,21 @@ import Image from 'next/image'
 import Link from '@/components/ui/Link'
 import { MapPin, Star, Clock, Users, Heart, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { getDestinationByName, type Destination } from '@/lib/data/destinations'
 
-const destinations = [
-  {
-    id: 1,
-    name: 'Netarhat',
-    category: 'Hill Station',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.8,
-    reviews: 124,
-    duration: '2-3 days',
-    groupSize: '2-6 people',
-    price: '₹8,500',
-    distance: '120 km from Ranchi',
-    description: 'Known as the "Queen of Chotanagpur", Netarhat offers breathtaking sunrise views.',
-    isPopular: true,
-    isFavorite: false
-  },
-  {
-    id: 2,
-    name: 'Betalghat Waterfall',
-    category: 'Waterfall',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.6,
-    reviews: 89,
-    duration: '1 day',
-    groupSize: '1-4 people',
-    price: '₹3,200',
-    distance: '85 km from Ranchi',
-    description: 'A magnificent waterfall cascading through rocky terrain.',
-    isPopular: false,
-    isFavorite: true
-  },
-  {
-    id: 3,
-    name: 'Hazaribagh National Park',
-    category: 'Wildlife',
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.7,
-    reviews: 156,
-    duration: '2-4 days',
-    groupSize: '2-8 people',
-    price: '₹12,000',
-    distance: '95 km from Ranchi',
-    description: 'Home to diverse wildlife including tigers and leopards.',
-    isPopular: true,
-    isFavorite: false
-  },
-  {
-    id: 4,
-    name: 'Jagannath Temple',
-    category: 'Temple',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.5,
-    reviews: 203,
-    duration: 'Half day',
-    groupSize: '1-10 people',
-    price: 'Free',
-    distance: 'In Ranchi',
-    description: 'Ancient temple with beautiful architecture.',
-    isPopular: false,
-    isFavorite: false
-  },
-  {
-    id: 5,
-    name: 'Dassam Falls',
-    category: 'Waterfall',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.4,
-    reviews: 78,
-    duration: 'Half day',
-    groupSize: '1-6 people',
-    price: '₹1,500',
-    distance: '40 km from Ranchi',
-    description: 'Beautiful waterfall perfect for picnics.',
-    isPopular: false,
-    isFavorite: false
-  },
-  {
-    id: 6,
-    name: 'Palamau Tiger Reserve',
-    category: 'Wildlife',
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    rating: 4.6,
-    reviews: 92,
-    duration: '3-5 days',
-    groupSize: '2-6 people',
-    price: '₹15,000',
-    distance: '180 km from Ranchi',
-    description: 'One of the oldest tiger reserves in India.',
-    isPopular: true,
-    isFavorite: false
-  }
+const nearbyDestinationNames = [
+  'Netarhat',
+  'Betalghat Waterfall',
+  'Hazaribagh National Park',
+  'Jagannath Temple',
+  'Dassam Falls',
+  'Palamau Tiger Reserve',
 ]
+
+const destinations: Destination[] = nearbyDestinationNames
+  .map((name) => getDestinationByName(name))
+  .filter((destination): destination is Destination => Boolean(destination))
+
 
 export function DestinationsList() {
   const [favorites, setFavorites] = useState<number[]>(
