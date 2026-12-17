@@ -44,14 +44,14 @@ export function Header() {
           : 'bg-white/75 backdrop-blur-xl border-white/40'
       }`}
     >
-      <div className="container-custom px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 h-16 lg:h-20">
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-3 h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" className="group flex shrink-0 items-center space-x-2.5">
             <span className="flex h-9 w-9 xl:h-10 xl:w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-50 to-beige-50 ring-1 ring-primary-100 transition-transform duration-300 group-hover:scale-105">
               <Logo className="h-6 w-6 xl:h-8 xl:w-8" />
             </span>
-            <span className="whitespace-nowrap font-display text-lg xl:text-xl 2xl:text-2xl font-bold tracking-tight text-primary-800">
+            <span className="whitespace-nowrap font-display text-lg xl:text-xl font-bold tracking-tight text-primary-800">
               Jharkhand <span className="text-secondary-600">Tourism</span>
             </span>
           </Link>
@@ -64,13 +64,12 @@ export function Header() {
                 <Link
                   key={item.key}
                   href={item.href}
-                  className={`relative flex items-center space-x-1.5 px-2.5 2xl:px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+                  className={`relative flex items-center space-x-1.5 px-2 2xl:px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                     isActive
                       ? 'text-primary-700 bg-primary-50 shadow-inner'
                       : 'text-neutral-600 hover:text-primary-700 hover:bg-neutral-100/80'
                   }`}
                 >
-                  {item.icon && <item.icon className="hidden 2xl:block h-4 w-4" />}
                   <span>{t(item.key)}</span>
                   {isActive && (
                     <span className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-secondary-500" />
@@ -82,7 +81,7 @@ export function Header() {
 
           {/* Desktop Actions */}
           <div className="hidden xl:flex items-center space-x-2 shrink-0">
-            <SearchBar className="w-36 2xl:w-52" placeholder="Search..." />
+            <SearchBar className="w-36 2xl:w-44" placeholder="Search..." />
             <ThemeToggle />
             <LanguageToggle />
             <Link href="/bookings" className="btn-primary whitespace-nowrap px-4 py-2 text-sm">

@@ -37,7 +37,9 @@
     "culturalHeritage": "सांस्कृतिक विरासत",
     "wildlife": "वन्यजीव",
     "adventure": "रोमांच",
-    "viewFullMap": "पूरा नक्शा देखें"
+    "viewFullMap": "पूरा नक्शा देखें",
+    "noResults": "आपके फ़िल्टर से कोई गंतव्य मेल नहीं खाता।",
+    "viewDetails": "विवरण देखें"
   },
   "planning": {
     "title": "अपनी यात्रा की योजना कैसे बनाएं",

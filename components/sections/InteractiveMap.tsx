@@ -5,6 +5,7 @@ import Link from '@/components/ui/Link'
 import { MapPin, Search } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
+import { DestinationMap, type MappableDestination } from '@/components/ui/DestinationMap'
 import { getDestinationByName, type Destination } from '@/lib/data/destinations'
 
 const featuredLocationNames = [
@@ -19,7 +20,6 @@ const featuredLocations = featuredLocationNames
   .filter((destination): destination is Destination => Boolean(destination))
   .map((destination) => ({
     ...destination,
-    category: destination.mapCategory || 'natural',
     type: destination.type || destination.category,
   }))
 
@@ -49,10 +49,14 @@ export function InteractiveMap() {
 
   const query = searchQuery.trim().toLowerCase()
   const filteredLocations = featuredLocations.filter((location) => {
-    const matchesCategory = selectedCategory === 'all' || location.category === selectedCategory
+    const matchesCategory = selectedCategory === 'all' || (location.mapCategory || 'natural') === selectedCategory
     const matchesQuery = !query || [location.name, location.type, location.description].some((value) => value.toLowerCase().includes(query))
     return matchesCategory && matchesQuery
   })
+
+  const mappableLocations = filteredLocations.filter(
+    (location) => Boolean(location.coordinates)
+  ) as MappableDestination[]
 
   return (
     <section className="section-padding bg-neutral-50">
@@ -113,18 +117,14 @@ export function InteractiveMap() {
 
           {/* Map and Locations */}
           <div className="lg:col-span-2">
-            {/* Map Placeholder */}
-            <div className="card h-96 mb-6 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-100 to-secondary-100 flex items-center justify-center">
-                <div className="text-center">
-                  <MapPin className="h-16 w-16 text-primary-400 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-neutral-700 mb-2">Interactive Map</h3>
-                  <p className="text-neutral-500">Map integration coming soon</p>
-                  <p className="text-sm text-neutral-400 mt-2">
-                    {filteredLocations.length} locations found
-                  </p>
-                </div>
-              </div>
+            {/* Map */}
+            <div className="card h-96 mb-6 overflow-hidden">
+              <DestinationMap
+                destinations={mappableLocations}
+                className="h-full w-full"
+                emptyLabel={t('noResults')}
+                viewDetailsLabel={t('viewDetails')}
+              />
             </div>
 
             {/* Featured Locations */}

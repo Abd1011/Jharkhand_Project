@@ -37,7 +37,9 @@
     "culturalHeritage": "Cultural Heritage",
     "wildlife": "Wildlife",
     "adventure": "Adventure",
-    "viewFullMap": "Explore Full Map"
+    "viewFullMap": "Explore Full Map",
+    "noResults": "No destinations match your filters.",
+    "viewDetails": "View details"
   },
   "planning": {
     "title": "How to Plan Your Trip",
