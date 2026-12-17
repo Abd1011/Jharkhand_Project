@@ -13,7 +13,7 @@ const blogPosts = [
     excerpt: 'A journey through the lesser-known cascades that showcase the raw beauty of nature in its purest form.',
     content: 'Jharkhand is home to some of the most spectacular waterfalls in India, many of which remain hidden from the typical tourist trail...',
     author: 'Priya Sharma',
-    authorImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-15',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
@@ -85,7 +85,7 @@ const blogPosts = [
     excerpt: 'Exploring the unique flavors and traditional dishes that define Jharkhand\'s culinary heritage.',
     content: 'Jharkhand\'s cuisine is a reflection of its rich cultural diversity and natural abundance...',
     author: 'Maria Rodriguez',
-    authorImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-05',
     readTime: '4 min read',
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
@@ -331,7 +331,7 @@ export function BlogGrid() {
                   </span>
                   <span className="flex items-center space-x-1">
                     <Calendar className="h-3 w-3" />
-                    <span>{new Date(post.publishDate).toLocaleDateString()}</span>
+                    <span>{new Date(post.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>
                   </span>
                 </div>
               </div>

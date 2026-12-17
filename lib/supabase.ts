@@ -51,3 +51,16 @@ export async function selectRows<T>(table: string, query: string): Promise<T[]> 
   const res = await request(`${table}?${query}`, { method: 'GET' })
   return (await res.json()) as T[]
 }
+
+// Insert a row and ignore it when a unique column already has the same value
+export async function insertIgnoreDuplicate(
+  table: string,
+  row: Record<string, unknown>,
+  conflictColumn: string
+): Promise<void> {
+  await request(`${table}?on_conflict=${encodeURIComponent(conflictColumn)}`, {
+    method: 'POST',
+    headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+    body: JSON.stringify(row),
+  })
+}

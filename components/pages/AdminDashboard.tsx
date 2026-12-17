@@ -1,34 +1,17 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { 
-  BarChart3, 
-  Users, 
-  MapPin, 
-  FileText, 
-  Settings, 
-  Eye, 
-  Edit, 
-  Trash2, 
-  Plus,
-  Search,
-  Filter,
-  Download,
+import { useEffect, useMemo, useState } from 'react'
+import {
+  BarChart3,
   Calendar,
-  DollarSign,
-  TrendingUp,
-  UserCheck,
+  Download,
   LogOut,
-  Mail
+  Mail,
+  MapPin,
+  Search,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-
-const stats = [
-  { title: 'Total Visitors', value: '12,450', change: '+12%', icon: Users, color: 'text-blue-600' },
-  { title: 'Bookings', value: '1,234', change: '+8%', icon: Calendar, color: 'text-green-600' },
-  { title: 'Revenue', value: '₹2.4M', change: '+15%', icon: DollarSign, color: 'text-purple-600' },
-  { title: 'Destinations', value: '45', change: '+3', icon: MapPin, color: 'text-orange-600' }
-]
+import { destinations } from '@/lib/data/destinations'
 
 type Booking = {
   id: string
@@ -63,17 +46,10 @@ type Message = {
   status: string
 }
 
-const recentPosts = [
-  { id: 'P001', title: 'Hidden Waterfalls of Jharkhand', author: 'Priya Sharma', date: '2024-03-15', views: 1250, status: 'Published' },
-  { id: 'P002', title: 'Tribal Art and Culture', author: 'Rajesh Kumar', date: '2024-03-12', views: 980, status: 'Published' },
-  { id: 'P003', title: 'Wildlife Photography Guide', author: 'Amit Singh', date: '2024-03-10', views: 1450, status: 'Draft' }
-]
-
-const recentArtisans = [
-  { id: 'A001', name: 'Rajesh Soren', craft: 'Wood Carving', location: 'Ranchi', status: 'Verified', joined: '2024-02-15' },
-  { id: 'A002', name: 'Priya Devi', craft: 'Handloom Weaving', location: 'Hazaribagh', status: 'Pending', joined: '2024-03-01' },
-  { id: 'A003', name: 'Amit Kumar', craft: 'Metal Work', location: 'Jamshedpur', status: 'Verified', joined: '2024-01-20' }
-]
+function toCsvValue(value: unknown): string {
+  const text = value === null || value === undefined ? '' : String(value)
+  return `"${text.replace(/"/g, '""')}"`
+}
 
 export function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview')
@@ -81,6 +57,7 @@ export function AdminDashboard() {
   const [bookings, setBookings] = useState<Booking[]>([])
   const [messages, setMessages] = useState<Message[]>([])
   const [loadingData, setLoadingData] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   useEffect(() => {
     let active = true
@@ -95,8 +72,11 @@ export function AdminDashboard() {
         if (!active) return
         setBookings(Array.isArray(bookingsData.bookings) ? bookingsData.bookings : [])
         setMessages(Array.isArray(messagesData.messages) ? messagesData.messages : [])
+        if (!bookingsRes.ok || !messagesRes.ok) {
+          setLoadError('Could not load some data. Refresh the page to try again.')
+        }
       } catch {
-        // Keep empty lists when the request fails
+        if (active) setLoadError('Could not load data. Refresh the page to try again.')
       } finally {
         if (active) setLoadingData(false)
       }
@@ -112,51 +92,120 @@ export function AdminDashboard() {
     window.location.reload()
   }
 
-  const liveStats = stats.map((stat) =>
-    stat.title === 'Bookings'
-      ? { ...stat, value: String(bookings.length), change: `${messages.length} messages` }
-      : stat
+  const query = searchQuery.trim().toLowerCase()
+
+  const filteredBookings = useMemo(
+    () =>
+      bookings.filter((booking) =>
+        [
+          `${booking.first_name} ${booking.last_name}`,
+          booking.email,
+          booking.phone,
+          booking.package,
+        ].some((value) => value.toLowerCase().includes(query))
+      ),
+    [bookings, query]
   )
+
+  const filteredMessages = useMemo(
+    () =>
+      messages.filter((message) =>
+        [message.name, message.email, message.subject, message.message].some((value) =>
+          value.toLowerCase().includes(query)
+        )
+      ),
+    [messages, query]
+  )
+
+  const newBookings = bookings.filter((booking) => booking.status === 'new').length
+
+  const stats = [
+    { title: 'Total Bookings', value: String(bookings.length), icon: Calendar, color: 'text-green-600' },
+    { title: 'New Bookings', value: String(newBookings), icon: BarChart3, color: 'text-yellow-600' },
+    { title: 'Messages', value: String(messages.length), icon: Mail, color: 'text-blue-600' },
+    { title: 'Destinations', value: String(destinations.length), icon: MapPin, color: 'text-orange-600' },
+  ]
 
   const tabs = [
     { id: 'overview', name: 'Overview', icon: BarChart3 },
     { id: 'bookings', name: 'Bookings', icon: Calendar },
     { id: 'messages', name: 'Messages', icon: Mail },
-    { id: 'content', name: 'Content', icon: FileText },
-    { id: 'artisans', name: 'Artisans', icon: Users },
-    { id: 'destinations', name: 'Destinations', icon: MapPin },
-    { id: 'settings', name: 'Settings', icon: Settings }
   ]
+
+  const exportBookings = () => {
+    const headers = [
+      'ID',
+      'Created',
+      'First Name',
+      'Last Name',
+      'Email',
+      'Phone',
+      'Nationality',
+      'Package',
+      'Accommodation',
+      'Start Date',
+      'End Date',
+      'Group Size',
+      'Special Requirements',
+      'Status',
+    ]
+    const rows = filteredBookings.map((booking) => [
+      booking.id,
+      booking.created_at,
+      booking.first_name,
+      booking.last_name,
+      booking.email,
+      booking.phone,
+      booking.nationality,
+      booking.package,
+      booking.accommodation,
+      booking.start_date,
+      booking.end_date,
+      booking.group_size,
+      booking.special_requirements,
+      booking.status,
+    ])
+    const csv = [headers, ...rows].map((row) => row.map(toCsvValue).join(',')).join('\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'bookings.csv'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
 
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-neutral-900">Admin Dashboard</h1>
-          <p className="text-neutral-600">Manage your Jharkhand tourism platform</p>
+          <p className="text-neutral-600">View bookings and messages sent from the site</p>
         </div>
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search..."
+              placeholder="Search bookings and messages..."
               className="pl-10 pr-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             />
           </div>
-          <Button>
-            <Plus className="mr-2 h-4 w-4" />
-            Add New
-          </Button>
           <Button variant="outline" onClick={handleLogout}>
             <LogOut className="mr-2 h-4 w-4" />
             Log out
           </Button>
         </div>
       </div>
+
+      {loadError && (
+        <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
+          {loadError}
+        </p>
+      )}
 
       {/* Navigation Tabs */}
       <div className="border-b border-neutral-200">
@@ -181,18 +230,13 @@ export function AdminDashboard() {
       {/* Overview Tab */}
       {activeTab === 'overview' && (
         <div className="space-y-8">
-          {/* Stats Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {liveStats.map((stat, index) => (
-              <div key={index} className="card p-6">
+            {stats.map((stat) => (
+              <div key={stat.title} className="card p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-neutral-600">{stat.title}</p>
                     <p className="text-2xl font-bold text-neutral-900">{stat.value}</p>
-                    <p className="text-sm text-green-600 flex items-center">
-                      <TrendingUp className="h-3 w-3 mr-1" />
-                      {stat.change}
-                    </p>
                   </div>
                   <div className={`p-3 rounded-full bg-neutral-100 ${stat.color}`}>
                     <stat.icon className="h-6 w-6" />
@@ -202,21 +246,22 @@ export function AdminDashboard() {
             ))}
           </div>
 
-          {/* Recent Activity */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Recent Bookings */}
             <div className="card p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-semibold text-neutral-900">Recent Bookings</h3>
-                <Button variant="outline" size="sm">View All</Button>
+                <Button variant="outline" size="sm" onClick={() => setActiveTab('bookings')}>
+                  View All
+                </Button>
               </div>
               <div className="space-y-3">
                 {loadingData ? (
                   <p className="text-sm text-neutral-500">Loading bookings...</p>
-                ) : bookings.length === 0 ? (
+                ) : filteredBookings.length === 0 ? (
                   <p className="text-sm text-neutral-500">No bookings yet.</p>
                 ) : (
-                  bookings.slice(0, 4).map((booking) => (
+                  filteredBookings.slice(0, 4).map((booking) => (
                     <div key={booking.id} className="flex items-center justify-between p-3 bg-neutral-50 rounded-lg">
                       <div>
                         <p className="font-medium text-neutral-900">{booking.first_name} {booking.last_name}</p>
@@ -236,29 +281,27 @@ export function AdminDashboard() {
               </div>
             </div>
 
-            {/* Recent Posts */}
+            {/* Recent Messages */}
             <div className="card p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-neutral-900">Recent Posts</h3>
-                <Button variant="outline" size="sm">View All</Button>
+                <h3 className="text-lg font-semibold text-neutral-900">Recent Messages</h3>
+                <Button variant="outline" size="sm" onClick={() => setActiveTab('messages')}>
+                  View All
+                </Button>
               </div>
               <div className="space-y-3">
-                {recentPosts.map((post) => (
-                  <div key={post.id} className="flex items-center justify-between p-3 bg-neutral-50 rounded-lg">
-                    <div>
-                      <p className="font-medium text-neutral-900">{post.title}</p>
-                      <p className="text-sm text-neutral-600">by {post.author}</p>
+                {loadingData ? (
+                  <p className="text-sm text-neutral-500">Loading messages...</p>
+                ) : filteredMessages.length === 0 ? (
+                  <p className="text-sm text-neutral-500">No messages yet.</p>
+                ) : (
+                  filteredMessages.slice(0, 3).map((message) => (
+                    <div key={message.id} className="p-3 bg-neutral-50 rounded-lg">
+                      <p className="font-medium text-neutral-900">{message.subject}</p>
+                      <p className="text-sm text-neutral-600">{message.name} · {message.email}</p>
                     </div>
-                    <div className="text-right">
-                      <p className="text-sm text-neutral-600">{post.views} views</p>
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        post.status === 'Published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
-                      }`}>
-                        {post.status}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </div>
           </div>
@@ -269,17 +312,13 @@ export function AdminDashboard() {
       {activeTab === 'bookings' && (
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-neutral-900">All Bookings</h2>
-            <div className="flex items-center space-x-2">
-              <Button variant="outline" size="sm">
-                <Filter className="mr-2 h-4 w-4" />
-                Filter
-              </Button>
-              <Button variant="outline" size="sm">
-                <Download className="mr-2 h-4 w-4" />
-                Export
-              </Button>
-            </div>
+            <h2 className="text-xl font-semibold text-neutral-900">
+              All Bookings ({filteredBookings.length})
+            </h2>
+            <Button variant="outline" size="sm" onClick={exportBookings} disabled={filteredBookings.length === 0}>
+              <Download className="mr-2 h-4 w-4" />
+              Export CSV
+            </Button>
           </div>
 
           <div className="card overflow-hidden">
@@ -301,12 +340,12 @@ export function AdminDashboard() {
                     <tr>
                       <td colSpan={7} className="px-6 py-4 text-sm text-neutral-500">Loading bookings...</td>
                     </tr>
-                  ) : bookings.length === 0 ? (
+                  ) : filteredBookings.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-6 py-4 text-sm text-neutral-500">No bookings yet.</td>
+                      <td colSpan={7} className="px-6 py-4 text-sm text-neutral-500">No bookings found.</td>
                     </tr>
                   ) : (
-                    bookings.map((booking) => (
+                    filteredBookings.map((booking) => (
                       <tr key={booking.id} className="hover:bg-neutral-50">
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">{booking.id.slice(0, 8).toUpperCase()}</td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-900">{booking.first_name} {booking.last_name}</td>
@@ -337,15 +376,17 @@ export function AdminDashboard() {
       {/* Messages Tab */}
       {activeTab === 'messages' && (
         <div className="space-y-6">
-          <h2 className="text-xl font-semibold text-neutral-900">Messages</h2>
+          <h2 className="text-xl font-semibold text-neutral-900">
+            Messages ({filteredMessages.length})
+          </h2>
 
           {loadingData ? (
             <p className="text-sm text-neutral-500">Loading messages...</p>
-          ) : messages.length === 0 ? (
-            <p className="text-sm text-neutral-500">No messages yet.</p>
+          ) : filteredMessages.length === 0 ? (
+            <p className="text-sm text-neutral-500">No messages found.</p>
           ) : (
             <div className="space-y-4">
-              {messages.map((message) => (
+              {filteredMessages.map((message) => (
                 <div key={message.id} className="card p-6">
                   <div className="flex items-start justify-between mb-2 gap-4">
                     <div>
@@ -367,231 +408,6 @@ export function AdminDashboard() {
               ))}
             </div>
           )}
-        </div>
-      )}
-
-      {/* Content Tab */}
-      {activeTab === 'content' && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-neutral-900">Content Management</h2>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              Create New Post
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {recentPosts.map((post) => (
-              <div key={post.id} className="card p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="font-semibold text-neutral-900 line-clamp-2">{post.title}</h3>
-                  <span className={`text-xs px-2 py-1 rounded-full ${
-                    post.status === 'Published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
-                  }`}>
-                    {post.status}
-                  </span>
-                </div>
-                <p className="text-sm text-neutral-600 mb-4">by {post.author}</p>
-                <div className="flex items-center justify-between text-sm text-neutral-500 mb-4">
-                  <span>{post.views} views</span>
-                  <span>{post.date}</span>
-                </div>
-                <div className="flex space-x-2">
-                  <Button size="sm" variant="outline">
-                    <Eye className="mr-1 h-3 w-3" />
-                    View
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    <Edit className="mr-1 h-3 w-3" />
-                    Edit
-                  </Button>
-                  <Button size="sm" variant="outline" className="text-red-600 hover:text-red-700">
-                    <Trash2 className="h-3 w-3" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Artisans Tab */}
-      {activeTab === 'artisans' && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-neutral-900">Artisan Management</h2>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              Add New Artisan
-            </Button>
-          </div>
-
-          <div className="card overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-neutral-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Name</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Craft</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Location</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Joined</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-200">
-                  {recentArtisans.map((artisan) => (
-                    <tr key={artisan.id} className="hover:bg-neutral-50">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">{artisan.name}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600">{artisan.craft}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600">{artisan.location}</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`text-xs px-2 py-1 rounded-full ${
-                          artisan.status === 'Verified' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
-                        }`}>
-                          {artisan.status}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-600">{artisan.joined}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                        <div className="flex space-x-2">
-                          <button className="text-primary-600 hover:text-primary-900">
-                            <Eye className="h-4 w-4" />
-                          </button>
-                          <button className="text-neutral-600 hover:text-neutral-900">
-                            <Edit className="h-4 w-4" />
-                          </button>
-                          <button className="text-green-600 hover:text-green-900">
-                            <UserCheck className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Destinations Tab */}
-      {activeTab === 'destinations' && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-neutral-900">Destination Management</h2>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              Add New Destination
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { name: 'Netarhat', category: 'Hill Station', status: 'Active', visitors: 1250 },
-              { name: 'Betalghat', category: 'Waterfall', status: 'Active', visitors: 890 },
-              { name: 'Hazaribagh', category: 'Wildlife', status: 'Active', visitors: 1560 },
-              { name: 'Deoghar', category: 'Temple', status: 'Active', visitors: 2100 }
-            ].map((destination, index) => (
-              <div key={index} className="card p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="font-semibold text-neutral-900">{destination.name}</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800">
-                    {destination.status}
-                  </span>
-                </div>
-                <p className="text-sm text-neutral-600 mb-4">{destination.category}</p>
-                <div className="flex items-center justify-between text-sm text-neutral-500 mb-4">
-                  <span>{destination.visitors} visitors</span>
-                </div>
-                <div className="flex space-x-2">
-                  <Button size="sm" variant="outline">
-                    <Eye className="mr-1 h-3 w-3" />
-                    View
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    <Edit className="mr-1 h-3 w-3" />
-                    Edit
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Settings Tab */}
-      {activeTab === 'settings' && (
-        <div className="space-y-6">
-          <h2 className="text-xl font-semibold text-neutral-900">Settings</h2>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="card p-6">
-              <h3 className="text-lg font-semibold text-neutral-900 mb-4">General Settings</h3>
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-neutral-700 mb-2">Site Name</label>
-                  <input
-                    type="text"
-                    defaultValue="Jharkhand Tourism"
-                    className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-neutral-700 mb-2">Site Description</label>
-                  <textarea
-                    rows={3}
-                    defaultValue="Discover the pristine beauty of Jharkhand through sustainable eco-tourism"
-                    className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-neutral-700 mb-2">Contact Email</label>
-                  <input
-                    type="email"
-                    defaultValue="info@jharkhandtourism.com"
-                    className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="card p-6">
-              <h3 className="text-lg font-semibold text-neutral-900 mb-4">SEO Settings</h3>
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-neutral-700 mb-2">Meta Title</label>
-                  <input
-                    type="text"
-                    defaultValue="Jharkhand Tourism - Discover Nature, Culture & Heritage"
-                    className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-neutral-700 mb-2">Meta Description</label>
-                  <textarea
-                    rows={3}
-                    defaultValue="Explore Jharkhand's pristine natural beauty, rich tribal culture, and authentic experiences"
-                    className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-neutral-700 mb-2">Keywords</label>
-                  <input
-                    type="text"
-                    defaultValue="Jharkhand tourism, eco-tourism, tribal culture, natural sites"
-                    className="w-full p-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex justify-end space-x-4">
-            <Button variant="outline">Cancel</Button>
-            <Button>Save Changes</Button>
-          </div>
         </div>
       )}
     </div>

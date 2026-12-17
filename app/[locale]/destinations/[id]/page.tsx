@@ -128,10 +128,10 @@ export default function DestinationPage({ params }: DestinationPageProps) {
               <h2 className="text-3xl font-bold text-neutral-900 mb-6">Nearby Attractions</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {nearbyAttractions.map((attraction, index) => (
-                  <Link key={index} href="#" className="flex items-center gap-3 hover:text-primary-600 transition-colors">
+                  <div key={index} className="flex items-center gap-3">
                     <MapPin className="h-4 w-4 text-primary-500" />
                     <span className="text-neutral-700">{attraction}</span>
-                  </Link>
+                  </div>
                 ))}
               </div>
             </div>

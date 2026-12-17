@@ -15,7 +15,7 @@
     "subtitle": "Immerse yourself in pristine natural beauty, rich tribal culture, and authentic experiences that will leave you spellbound.",
     "searchPlaceholder": "Where would you like to explore in Jharkhand?",
     "startJourney": "Start Your Journey",
-    "watchStory": "Watch Our Story"
+    "watchStory": "Our Story"
   },
   "destinations": {
     "title": "Featured Destinations",
@@ -168,6 +168,12 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "cookies": "Cookies",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
     "language": "Language",
     "currency": "Currency",
     "timezone": "Timezone",

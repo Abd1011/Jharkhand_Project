@@ -12,7 +12,8 @@ const formatDate = (dateString: string) => {
   return date.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone: 'UTC'
   })
 }
 
@@ -22,7 +23,7 @@ const featuredPost = {
   excerpt: 'Discover the most breathtaking and lesser-known destinations that showcase the true beauty of Jharkhand\'s natural and cultural heritage.',
   content: 'Jharkhand, often overlooked by mainstream tourism, is a treasure trove of natural wonders, rich cultural heritage, and authentic experiences...',
   author: 'Priya Sharma',
-  authorImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+  authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
   publishDate: '2024-03-15',
   readTime: '12 min read',
   image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',

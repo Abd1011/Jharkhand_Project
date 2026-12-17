@@ -46,7 +46,7 @@ export function FeaturedDestinations() {
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
+          <h2 className="section-title text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-8">
             {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed mb-8">

@@ -41,7 +41,14 @@ create table if not exists public.messages (
   status text not null default 'new'
 );
 
+create table if not exists public.subscribers (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  email text not null unique
+);
+
 -- The server uses the service role key, which bypasses row level security.
 -- Enable RLS so the public anon key cannot read or write these tables.
 alter table public.bookings enable row level security;
 alter table public.messages enable row level security;
+alter table public.subscribers enable row level security;

@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -61,6 +62,10 @@ module.exports = {
         sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
         serif: ['var(--font-merriweather)', 'Merriweather', 'Georgia', 'serif'],
         display: ['var(--font-playfair)', 'Playfair Display', 'Georgia', 'serif'],
+      },
+      boxShadow: {
+        soft: '0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px -12px rgba(28, 25, 23, 0.14)',
+        lift: '0 2px 4px rgba(28, 25, 23, 0.05), 0 22px 44px -18px rgba(28, 25, 23, 0.28)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

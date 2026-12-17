@@ -8,6 +8,7 @@ import { Menu, X, MapPin, Calendar, Users, BookOpen, Phone } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { SearchBar } from '@/components/ui/SearchBar'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 const navigation = [
   { key: 'home', href: '/', icon: null },
@@ -36,45 +37,55 @@ export function Header() {
   }, [])
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-transparent'
-    }`}>
-      <div className="container-custom">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white/90 backdrop-blur-xl border-neutral-200/80 shadow-soft'
+          : 'bg-white/75 backdrop-blur-xl border-white/40'
+      }`}
+    >
+      <div className="container-custom px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <Logo className="h-8 w-8 lg:h-10 lg:w-10" />
-            <span className="text-xl lg:text-2xl font-bold text-primary-600">
-              Jharkhand Tourism
+          <Link href="/" className="group flex items-center space-x-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-50 to-beige-50 ring-1 ring-primary-100 transition-transform duration-300 group-hover:scale-105">
+              <Logo className="h-7 w-7 lg:h-8 lg:w-8" />
+            </span>
+            <span className="text-xl lg:text-2xl font-display font-bold tracking-tight text-primary-800">
+              Jharkhand <span className="text-secondary-600">Tourism</span>
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-1">
             {navigation.map((item) => {
               const isActive = pathname === item.href
               return (
                 <Link
                   key={item.key}
                   href={item.href}
-                  className={`flex items-center space-x-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
+                  className={`relative flex items-center space-x-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? 'text-primary-600 bg-primary-50'
-                      : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-50'
+                      ? 'text-primary-700 bg-primary-50 shadow-inner'
+                      : 'text-neutral-600 hover:text-primary-700 hover:bg-neutral-100/80'
                   }`}
                 >
                   {item.icon && <item.icon className="h-4 w-4" />}
                   <span>{t(item.key)}</span>
+                  {isActive && (
+                    <span className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-secondary-500" />
+                  )}
                 </Link>
               )
             })}
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <SearchBar />
+          <div className="hidden lg:flex items-center space-x-3">
+            <SearchBar className="w-56" />
+            <ThemeToggle />
             <LanguageToggle />
-            <Link href="/bookings" className="btn-primary">
+            <Link href="/bookings" className="btn-primary px-5 py-2.5">
               {t('bookNow')}
             </Link>
           </div>
@@ -82,7 +93,8 @@ export function Header() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg text-neutral-700 hover:text-primary-600 hover:bg-neutral-100"
+            aria-label="Toggle menu"
+            className="lg:hidden p-2.5 rounded-full text-neutral-700 hover:text-primary-700 hover:bg-primary-50 transition-colors"
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -90,8 +102,8 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden border-t border-neutral-200 bg-white/95 backdrop-blur-md">
-            <div className="px-4 py-4 space-y-2">
+          <div className="lg:hidden border-t border-neutral-200/80">
+            <div className="px-1 py-4 space-y-1.5">
               <SearchBar className="mb-4" />
               {navigation.map((item) => {
                 const isActive = pathname === item.href
@@ -100,10 +112,10 @@ export function Header() {
                     key={item.key}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center space-x-2 px-3 py-3 rounded-lg text-base font-medium transition-colors duration-200 ${
+                    className={`flex items-center space-x-2 px-4 py-3 rounded-2xl text-base font-medium transition-colors duration-200 ${
                       isActive
-                        ? 'text-primary-600 bg-primary-50'
-                        : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-50'
+                        ? 'text-primary-700 bg-primary-50'
+                        : 'text-neutral-700 hover:text-primary-700 hover:bg-neutral-100/80'
                     }`}
                   >
                     {item.icon && <item.icon className="h-5 w-5" />}
@@ -111,10 +123,13 @@ export function Header() {
                   </Link>
                 )
               })}
-              <div className="pt-4 border-t border-neutral-200">
-                <div className="flex items-center justify-between">
-                  <LanguageToggle />
-                  <Link href="/bookings" className="btn-primary">
+              <div className="pt-4 mt-2 border-t border-neutral-200/80">
+                <div className="flex items-center justify-between gap-3 px-1">
+                  <div className="flex items-center gap-3">
+                    <ThemeToggle align="left" />
+                    <LanguageToggle />
+                  </div>
+                  <Link href="/bookings" onClick={() => setIsOpen(false)} className="btn-primary px-5 py-2.5">
                     {t('bookNow')}
                   </Link>
                 </div>

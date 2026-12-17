@@ -25,7 +25,7 @@ const basePosts: BlogPost[] = [
     excerpt: 'A journey through the lesser-known cascades that showcase the raw beauty of nature in its purest form.',
     content: 'Jharkhand is home to some of the most spectacular waterfalls in India, many of which remain hidden from the typical tourist trail...',
     author: 'Priya Sharma',
-    authorImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-15',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
@@ -129,7 +129,7 @@ Many of these waterfalls are located in ecologically sensitive areas. Visitors a
 
 These hidden waterfalls represent the untamed beauty of Jharkhand and offer experiences that go beyond typical tourist destinations. Each visit is a journey of discovery, connecting you with nature's most powerful and beautiful forces.`,
     author: 'Priya Sharma',
-    authorImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-15',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',

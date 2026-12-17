@@ -30,7 +30,7 @@ const artisans = [
     rating: 4.8,
     reviews: 32,
     experience: '12+ years',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     specialties: ['Sarees', 'Shawls', 'Home Textiles'],
     description: 'Expert weaver creating beautiful handloom textiles using traditional techniques.',
     isVerified: true,
@@ -96,7 +96,7 @@ export function LocalArtisans() {
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
+          <h2 className="section-title text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-8">
             {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">

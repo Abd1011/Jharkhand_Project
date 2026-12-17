@@ -228,23 +228,18 @@ export default function BlogPage({ params }: BlogPageProps) {
               </div>
             </div>
 
-            {/* Newsletter Signup */}
+            {/* Help Card */}
             <div className="card p-6 bg-primary-50">
-              <h3 className="text-xl font-bold text-neutral-900 mb-4">Stay Updated</h3>
+              <h3 className="text-xl font-bold text-neutral-900 mb-4">Planning a Trip?</h3>
               <p className="text-neutral-600 mb-4">
-                Get the latest travel tips and destination guides delivered to your inbox.
+                Ask us about routes, stays, and local guides for this destination.
               </p>
-              <div className="space-y-3">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
-                />
+              <Link href="/contact">
                 <Button className="w-full">
-                  Subscribe
+                  Contact Us
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
-              </div>
+              </Link>
             </div>
           </div>
         </div>

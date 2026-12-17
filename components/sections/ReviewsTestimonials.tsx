@@ -19,7 +19,7 @@ const testimonials = [
     location: 'New York, USA',
     rating: 5,
     date: 'March 2024',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     text: 'Jharkhand exceeded all my expectations! The natural beauty is breathtaking, and the local people are incredibly warm and welcoming. The tribal culture experience was truly authentic.',
     trip: 'Nature & Culture Tour',
     duration: '7 days'
@@ -63,7 +63,7 @@ const testimonials = [
     location: 'Barcelona, Spain',
     rating: 5,
     date: 'November 2023',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     text: 'Jharkhand is a hidden gem! The waterfalls, the tribal villages, the food - everything was amazing. I felt like I discovered something truly special.',
     trip: 'Cultural Immersion',
     duration: '10 days'
@@ -124,7 +124,7 @@ export function ReviewsTestimonials() {
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-6">
+          <h2 className="section-title text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 mb-8">
             {t('title')}
           </h2>
           <p className="text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">

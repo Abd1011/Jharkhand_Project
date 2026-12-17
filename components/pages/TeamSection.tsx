@@ -6,7 +6,7 @@ const teamMembers = [
   {
     name: 'Priya Sharma',
     role: 'Director of Tourism',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
     bio: 'Passionate about sustainable tourism with 15+ years of experience in promoting Jharkhand\'s natural beauty.',
     social: {
       linkedin: '#',
@@ -130,14 +130,8 @@ export function TeamSection() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
               <Link
-                href="/careers"
-                className="btn-primary"
-              >
-                View Open Positions
-              </Link>
-              <Link
                 href="/contact"
-                className="btn-outline"
+                className="btn-primary"
               >
                 Contact Us
               </Link>

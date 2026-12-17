@@ -28,28 +28,46 @@ export function NewsletterCTA() {
   const [email, setEmail] = useState('')
   const [isSubscribed, setIsSubscribed] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    setIsSubscribed(true)
-    setIsLoading(false)
-    setEmail('')
+    setError('')
+
+    try {
+      const res = await fetch('/api/newsletter/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        setError(data.error || 'Could not subscribe. Please try again.')
+        return
+      }
+
+      setIsSubscribed(true)
+      setEmail('')
+    } catch {
+      setError('Network error. Please check your connection and try again.')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   if (isSubscribed) {
     return (
-      <section className="section-padding bg-gradient-to-r from-primary-500 to-secondary-500">
-        <div className="container-custom">
+      <section className="relative overflow-hidden section-padding bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-600">
+        <div className="absolute inset-0 hero-pattern opacity-20" />
+        <div className="absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+        <div className="relative container-custom">
           <div className="max-w-2xl mx-auto text-center text-white">
-            <div className="w-16 h-16 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center">
-              <CheckCircle className="h-8 w-8" />
+            <div className="w-20 h-20 mx-auto mb-6 bg-white/15 ring-1 ring-white/30 backdrop-blur-md rounded-full flex items-center justify-center shadow-lift">
+              <CheckCircle className="h-9 w-9" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 text-white">
               {t('welcome')}
             </h2>
             <p className="text-xl text-white/90 mb-8">
@@ -58,7 +76,7 @@ export function NewsletterCTA() {
             <Button 
               variant="outline" 
               size="lg"
-              className="bg-white text-primary-600 hover:bg-white/90"
+              className="border-white/70 bg-white text-primary-700 hover:bg-beige-50 hover:text-primary-800"
               onClick={() => setIsSubscribed(false)}
             >
               {t('subscribeAnother')}
@@ -70,13 +88,16 @@ export function NewsletterCTA() {
   }
 
   return (
-    <section className="section-padding bg-gradient-to-r from-primary-500 to-secondary-500">
-      <div className="container-custom">
+    <section className="relative overflow-hidden section-padding bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-600">
+      <div className="absolute inset-0 hero-pattern opacity-20" />
+      <div className="absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+      <div className="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-secondary-400/25 blur-3xl" />
+      <div className="relative container-custom">
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Content */}
             <div className="text-white">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white">
                 {t('title')}
               </h2>
               <p className="text-xl text-white/90 mb-8 leading-relaxed">
@@ -91,41 +112,35 @@ export function NewsletterCTA() {
                     className="flex items-start space-x-3 animate-fade-in"
                     style={{ animationDelay: `${index * 200}ms` }}
                   >
-                    <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <div className="w-9 h-9 bg-white/15 ring-1 ring-white/25 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                       <benefit.icon className="h-4 w-4" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg mb-1">{t(benefit.titleKey)}</h3>
+                      <h3 className="font-semibold text-lg mb-1 text-white">{t(benefit.titleKey)}</h3>
                       <p className="text-white/80 text-sm">{t(benefit.descriptionKey)}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="text-2xl font-bold">5,000+</div>
-                  <div className="text-sm text-white/80">{t('subscribers')}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold">{t('weekly')}</div>
-                  <div className="text-sm text-white/80">Updates</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold">100%</div>
-                  <div className="text-sm text-white/80">{t('free')}</div>
-                </div>
+              {/* Highlights */}
+              <div className="flex flex-wrap gap-3">
+                <span className="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/90 backdrop-blur-sm">
+                  {t('weekly')}
+                </span>
+                <span className="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/90 backdrop-blur-sm">
+                  100% {t('free')}
+                </span>
               </div>
             </div>
 
             {/* Newsletter Form */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+            <div className="rounded-3xl border border-white/20 bg-white/10 p-8 shadow-lift backdrop-blur-md">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
-                  <Mail className="h-8 w-8 text-white" />
+                <div className="w-16 h-16 mx-auto mb-4 bg-white/15 ring-1 ring-white/25 rounded-full flex items-center justify-center">
+                  <Mail className="h-7 w-7 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">
+                <h3 className="font-display text-2xl font-bold text-white mb-2">
                   {t('joinNewsletter')}
                 </h3>
                 <p className="text-white/80">
@@ -134,6 +149,11 @@ export function NewsletterCTA() {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
+                {error && (
+                  <p className="text-sm text-red-800 bg-red-50 border border-red-200 rounded-xl p-3">
+                    {error}
+                  </p>
+                )}
                 <div>
                   <input
                     type="email"
@@ -141,14 +161,14 @@ export function NewsletterCTA() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-white/10 backdrop-blur-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent"
+                    className="w-full px-5 py-3.5 rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/70 focus:border-transparent transition-shadow"
                   />
                 </div>
                 
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-white text-primary-600 hover:bg-white/90 font-semibold py-3 group"
+                  className="w-full bg-white text-primary-700 hover:bg-beige-50 hover:text-primary-800 shadow-lift py-3.5 group"
                 >
                   {isLoading ? (
                     <div className="flex items-center justify-center space-x-2">

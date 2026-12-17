@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Plus, Calendar, MapPin, Clock, Users, DollarSign, Save, Download, Share2, Trash2, Edit3 } from 'lucide-react'
+import { Plus, Calendar, MapPin, Clock, Users, DollarSign, Save, Download, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { loadItineraries, saveItineraryRecord } from '@/lib/itineraryStorage'
 
 interface ItineraryDay {
   id: string
@@ -69,6 +70,7 @@ export function ItineraryBuilder() {
   const [selectedDay, setSelectedDay] = useState(0)
   const [isEditing, setIsEditing] = useState(false)
   const [showAddActivity, setShowAddActivity] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
   const [tripDetails, setTripDetails] = useState({
     title: '',
     duration: 3,
@@ -131,13 +133,40 @@ export function ItineraryBuilder() {
   }
 
   const saveItinerary = () => {
-    // TODO: Implement save to database
-    console.log('Saving itinerary:', { tripDetails, itinerary })
-    alert('Itinerary saved successfully!')
+    if (itinerary.length === 0) {
+      setSaveMessage({ type: 'error', text: 'Add at least one day before saving.' })
+      return
+    }
+
+    const destinations = Array.from(
+      new Set(
+        itinerary.flatMap((day) => day.activities.map((activity) => activity.location).filter(Boolean))
+      )
+    )
+    const id = Date.now().toString()
+
+    saveItineraryRecord({
+      id,
+      title: tripDetails.title.trim() || 'My Jharkhand Itinerary',
+      description: `${itinerary.length}-day trip with ${itinerary.reduce((total, day) => total + day.activities.length, 0)} planned activities.`,
+      duration: itinerary.length,
+      cost: calculateTotalCost(),
+      travelers: tripDetails.travelers,
+      destinations,
+      createdDate: new Date().toISOString(),
+      data: { tripDetails, itinerary },
+    })
+
+    const saved = loadItineraries().some((item) => item.id === id)
+    setSaveMessage(
+      saved
+        ? { type: 'success', text: 'Itinerary saved in this browser. See it under Saved Itineraries.' }
+        : { type: 'error', text: 'Could not save. Your browser storage may be full or blocked.' }
+    )
   }
 
   return (
-    <div className="card p-8 mb-12">
+    <div id="trip-planner" className="card p-8 mb-12">
       <div className="flex items-center justify-between mb-8">
         <h2 className="text-2xl font-bold text-neutral-900">Trip Planner</h2>
         <div className="flex space-x-3">
@@ -149,12 +178,20 @@ export function ItineraryBuilder() {
             <Download className="mr-2 h-4 w-4" />
             Export
           </Button>
-          <Button variant="outline">
-            <Share2 className="mr-2 h-4 w-4" />
-            Share
-          </Button>
         </div>
       </div>
+
+      {saveMessage && (
+        <p
+          className={`text-sm rounded-lg p-3 mb-6 border ${
+            saveMessage.type === 'success'
+              ? 'text-green-700 bg-green-50 border-green-200'
+              : 'text-red-700 bg-red-50 border-red-200'
+          }`}
+        >
+          {saveMessage.text}
+        </p>
+      )}
 
       {/* Trip Details */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
