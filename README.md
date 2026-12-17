@@ -162,15 +162,29 @@ jharkhand-tourism/
 ## 🔧 Configuration
 
 ### Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in these values:
+
 ```env
+# Public site URL, used for share images
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
-NEXT_PUBLIC_MAP_API_KEY=your-map-api-key
-DATABASE_URL=your-database-connection
-NEXTAUTH_SECRET=your-auth-secret
-NEXTAUTH_URL=https://your-domain.com
-GOOGLE_CLIENT_ID=your-google-client-id
-GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+# Supabase project settings (Project Settings -> API)
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+
+# Admin login (/en/admin and /hi/admin)
+ADMIN_PASSWORD=choose-a-strong-password
+ADMIN_SESSION_SECRET=choose-a-long-random-string
 ```
+
+Without Supabase values, the booking, contact, and newsletter forms return an error and save nothing. Without admin values, `/en/admin` login is disabled.
+
+### Backend Setup
+
+1. Run `supabase/schema.sql` once in the Supabase SQL Editor. It creates the `bookings`, `messages`, and `subscribers` tables and turns on row level security.
+2. Add the environment variables above to the project locally in `.env.local`.
+3. Add the same variables to the hosting project (for Vercel: Project Settings -> Environment Variables) and deploy.
 
 ### Customization
 - **Branding**: Update colors, fonts, and logo in `tailwind.config.js`
