@@ -10,52 +10,48 @@ import { Button } from '@/components/ui/Button'
 const artisans = [
   {
     id: 1,
-    name: 'Rajesh Soren',
-    craft: 'Wood Carving',
-    location: 'Ranchi',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    specialties: ['Tribal Masks', 'Decorative Items', 'Furniture'],
-    description: 'Master craftsman specializing in traditional tribal wood carvings with modern designs.',
-    isOnline: true
+    name: 'Sohrai & Kohbar Painting',
+    craft: 'Wall Painting',
+    location: 'Hazaribagh',
+    image: '/images/site/sohrai-painting.jpg',
+    specialties: ['Sohrai murals', 'Kohbar art', 'Clay relief'],
+    description: 'Wall paintings made by village women in Hazaribagh for harvest and marriage festivals.'
   },
   {
     id: 2,
-    name: 'Priya Devi',
-    craft: 'Handloom Weaving',
-    location: 'Hazaribagh',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    specialties: ['Sarees', 'Shawls', 'Home Textiles'],
-    description: 'Expert weaver creating beautiful handloom textiles using traditional techniques.',
-    isOnline: false
+    name: 'Chhau Dance',
+    craft: 'Folk Dance',
+    location: 'Seraikela',
+    image: '/images/site/chhau-dance.jpg',
+    specialties: ['Masked dance', 'Martial movement', 'Folk epics'],
+    description: 'A masked dance drama from Seraikela that retells the Ramayana, Mahabharata and local stories.'
   },
   {
     id: 3,
-    name: 'Amit Kumar',
-    craft: 'Metal Work',
-    location: 'Jamshedpur',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    specialties: ['Jewelry', 'Sculptures', 'Utensils'],
-    description: 'Skilled metalworker creating intricate jewelry and decorative items.',
-    isOnline: true
+    name: 'Bamboo Craft',
+    craft: 'Bamboo Craft',
+    location: 'Dumka',
+    image: '/images/site/bamboo-craft-dumka.jpg',
+    specialties: ['Baskets', 'Mats', 'Home Decor'],
+    description: 'Bamboo products made by women artisans in Dumka from locally grown bamboo.'
   },
   {
     id: 4,
-    name: 'Sunita Oraon',
-    craft: 'Pottery',
-    location: 'Gumla',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    specialties: ['Traditional Pots', 'Decorative Items', 'Cooking Utensils'],
-    description: 'Traditional potter preserving ancient techniques and creating functional art.',
-    isOnline: false
+    name: 'Tussar Silk',
+    craft: 'Handloom',
+    location: 'Seraikela-Kharsawan',
+    image: '/images/site/tussar-silk.jpg',
+    specialties: ['Tussar silk', 'Handloom weaving', 'Natural dye'],
+    description: 'Tussar silk reared and woven in the Kuchai area of Seraikela-Kharsawan district.'
   }
 ]
 
 const craftCategories = [
   { id: 'all', name: 'All Crafts' },
-  { id: 'wood', name: 'Wood Carving' },
-  { id: 'textile', name: 'Handloom' },
-  { id: 'metal', name: 'Metal Work' },
-  { id: 'pottery', name: 'Pottery' }
+  { id: 'painting', name: 'Wall Painting' },
+  { id: 'dance', name: 'Folk Dance' },
+  { id: 'bamboo', name: 'Bamboo Craft' },
+  { id: 'handloom', name: 'Handloom' }
 ]
 
 export function LocalArtisans() {
@@ -123,13 +119,6 @@ export function LocalArtisans() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 
-                {/* Online Status */}
-                <div className="absolute top-4 right-4">
-                  <div className={`w-3 h-3 rounded-full ${
-                    artisan.isOnline ? 'bg-green-400' : 'bg-neutral-400'
-                  }`} />
-                </div>
-
                 {/* Favorite Button */}
                 <button
                   onClick={() => toggleFavorite(artisan.id)}

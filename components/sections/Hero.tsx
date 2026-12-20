@@ -8,18 +8,18 @@ import Link from '@/components/ui/Link'
 
 const heroImages = [
   {
-    url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-    alt: 'Jharkhand forest landscape',
+    url: '/images/site/hero-nature.jpg',
+    alt: 'Pine forest in Netarhat, Jharkhand',
     title: 'Pristine Natural Beauty'
   },
   {
-    url: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-    alt: 'Tribal cultural heritage',
+    url: '/images/site/hero-culture.jpg',
+    alt: 'Munda man in front of a Sohrai wall painting in Isko village, Hazaribagh',
     title: 'Rich Cultural Heritage'
   },
   {
-    url: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-    alt: 'Adventure activities in Jharkhand',
+    url: '/images/site/hero-adventure.jpg',
+    alt: 'Hundru Falls near Ranchi, Jharkhand',
     title: 'Thrilling Adventures'
   }
 ]

@@ -6,7 +6,6 @@ export type BlogPost = {
   excerpt: string
   content: string
   author: string
-  authorImage: string
   publishDate: string
   readTime: string
   image: string
@@ -23,10 +22,9 @@ const basePosts: BlogPost[] = [
     excerpt: 'A journey through the lesser-known cascades that showcase the raw beauty of nature in its purest form.',
     content: 'Jharkhand is home to some of the most spectacular waterfalls in India, many of which remain hidden from the typical tourist trail...',
     author: 'Priya Sharma',
-    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-15',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/destinations/lodh-falls.png',
     category: 'Nature',
     tags: ['Waterfalls', 'Adventure', 'Photography'],
     isFeatured: true
@@ -37,10 +35,9 @@ const basePosts: BlogPost[] = [
     excerpt: 'Exploring the rich traditions and artistic expressions of Jharkhand\'s indigenous communities.',
     content: 'The tribal communities of Jharkhand have preserved their unique cultural heritage for centuries...',
     author: 'Rajesh Kumar',
-    authorImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-12',
     readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/site/sohrai-kohbar.jpg',
     category: 'Culture',
     tags: ['Tribal Culture', 'Art', 'Heritage'],
     isFeatured: false
@@ -51,10 +48,9 @@ const basePosts: BlogPost[] = [
     excerpt: 'Tips and techniques for capturing the incredible wildlife that calls Jharkhand home.',
     content: 'Hazaribagh National Park offers photographers a unique opportunity to capture India\'s diverse wildlife...',
     author: 'Amit Singh',
-    authorImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-10',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/destinations/hazaribagh-national-park.jpg',
     category: 'Wildlife',
     tags: ['Photography', 'Wildlife', 'Safari'],
     isFeatured: false
@@ -65,10 +61,9 @@ const basePosts: BlogPost[] = [
     excerpt: 'How responsible travel practices help protect the environment and support local communities.',
     content: 'Sustainable tourism is not just a trend; it\'s a necessity for preserving the natural beauty of places like Jharkhand...',
     author: 'Dr. Sunita Devi',
-    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-08',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/destinations/patratu-valley.jpg',
     category: 'Sustainability',
     tags: ['Eco-tourism', 'Conservation', 'Community'],
     isFeatured: false
@@ -119,10 +114,9 @@ Many of these waterfalls are located in ecologically sensitive areas. Visitors a
 
 These hidden waterfalls represent the untamed beauty of Jharkhand and offer experiences that go beyond typical tourist destinations. Each visit is a journey of discovery, connecting you with nature's most powerful and beautiful forces.`,
     author: 'Priya Sharma',
-    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-15',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/destinations/lodh-falls.png',
     category: 'Nature',
     tags: ['Waterfalls', 'Adventure', 'Photography', 'Nature'],
     isFeatured: true
@@ -158,10 +152,9 @@ When visiting Jharkhand, consider supporting local artisans by purchasing authen
 
 The tribal art and culture of Jharkhand represent a living heritage that continues to evolve while maintaining its deep roots in tradition. It's a testament to the resilience and creativity of these communities and their commitment to preserving their unique identity.`,
     author: 'Rajesh Kumar',
-    authorImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-02-28',
     readTime: '4 min read',
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/site/sohrai-kohbar.jpg',
     category: 'Culture',
     tags: ['Tribal Art', 'Culture', 'Heritage', 'Handicrafts'],
     isFeatured: false
@@ -213,10 +206,9 @@ A portrait of an animal standing still is only the start. Watch for yawning, str
 
 Spend a day at the park's interpretation centre to learn about the forest's ecology and the role of local communities in protecting it. Hire a local guide, buy from village vendors, and share your photographs with the park office. Responsible photographers help protect the very wildlife they love to capture. Hazaribagh National Park rewards those who slow down, observe quietly, and respect the forest.`,
     author: 'Amit Singh',
-    authorImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-10',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/destinations/hazaribagh-national-park.jpg',
     category: 'Wildlife',
     tags: ['Photography', 'Wildlife', 'Safari'],
     isFeatured: false
@@ -273,10 +265,9 @@ Ask before taking photographs of people, especially in villages and at places of
 
 Every small choice adds up. When thousands of travellers follow these habits, Jharkhand's waterfalls stay clean, its forests stay wild, and its communities keep shaping their own future.`,
     author: 'Dr. Sunita Devi',
-    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     publishDate: '2024-03-08',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/destinations/patratu-valley.jpg',
     category: 'Sustainability',
     tags: ['Eco-tourism', 'Conservation', 'Community'],
     isFeatured: false

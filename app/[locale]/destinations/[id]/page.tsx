@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { unstable_setRequestLocale } from 'next-intl/server'
-import Image from 'next/image'
 import Link from '@/components/ui/Link'
+import { DestinationImage } from '@/components/ui/DestinationImage'
 import { MapPin, Clock, Users, ArrowLeft, Calendar, Phone, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { destinations, destinationDetails, getDestination } from '@/lib/data/destinations'
@@ -40,10 +40,11 @@ export default function DestinationPage({ params }: DestinationPageProps) {
     <div className="min-h-screen bg-neutral-50">
       {/* Hero Section */}
       <div className="relative h-96 md:h-[500px] overflow-hidden">
-        <Image
+        <DestinationImage
           src={destination.image}
           alt={destination.name}
-          fill
+          category={destination.category}
+          sizes="100vw"
           className="object-cover"
           priority
         />
@@ -81,6 +82,33 @@ export default function DestinationPage({ params }: DestinationPageProps) {
 
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-6 py-12">
+        {destination.imageCredit && (
+          <p className="-mt-6 mb-6 text-right text-xs text-neutral-500">
+            Photo:{' '}
+            <a
+              href={destination.imageCredit.page}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-primary-600"
+            >
+              {destination.imageCredit.author}
+            </a>
+            {' · '}
+            {destination.imageCredit.licenseUrl ? (
+              <a
+                href={destination.imageCredit.licenseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-primary-600"
+              >
+                {destination.imageCredit.license}
+              </a>
+            ) : (
+              destination.imageCredit.license
+            )}
+            {' · Wikimedia Commons'}
+          </p>
+        )}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">

@@ -36,8 +36,8 @@ export function AboutHero() {
           <div className="relative">
             <div className="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden">
               <Image
-                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Jharkhand landscape"
+                src="/images/destinations/parasnath-hills.jpg"
+                alt="Parasnath Hills in Jharkhand"
                 fill
                 className="object-cover"
               />

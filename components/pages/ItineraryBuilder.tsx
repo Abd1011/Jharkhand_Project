@@ -35,12 +35,12 @@ const sampleActivities = [
   },
   {
     id: '2',
-    name: 'Betalghat Waterfall',
+    name: 'Hirni Falls',
     type: 'destination' as const,
     duration: 3,
     cost: 1500,
-    location: 'Betalghat',
-    description: 'Magnificent waterfall perfect for photography',
+    location: 'Hirni Falls',
+    description: '37-metre forest waterfall near Khunti, perfect for photography',
     time: '10:00'
   },
   {

@@ -97,11 +97,9 @@ export default function BlogPage({ params }: BlogPageProps) {
             <article className="card p-8 md:p-12">
               {/* Author Info */}
               <div className="flex items-center gap-4 mb-8 pb-8 border-b border-neutral-200">
-                <img
-                  src={post.authorImage}
-                  alt={post.author}
-                  className="w-12 h-12 rounded-full"
-                />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+                  <User className="h-6 w-6" />
+                </div>
                 <div>
                   <div className="font-semibold text-neutral-900">{post.author}</div>
                   <div className="flex items-center gap-4 text-sm text-neutral-500">

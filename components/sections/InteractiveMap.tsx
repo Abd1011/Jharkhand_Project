@@ -6,11 +6,12 @@ import { MapPin, Search } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 import { DestinationMap, type MappableDestination } from '@/components/ui/DestinationMap'
+import { DestinationImage } from '@/components/ui/DestinationImage'
 import { getDestinationByName, type Destination } from '@/lib/data/destinations'
 
 const featuredLocationNames = [
   'Netarhat',
-  'Betalghat Waterfall',
+  'Hirni Falls',
   'Hazaribagh National Park',
   'Jagannath Temple',
 ]
@@ -141,10 +142,12 @@ export function InteractiveMap() {
                   >
                     <div className="flex">
                       <div className="w-24 h-24 relative flex-shrink-0">
-                        <img
+                        <DestinationImage
                           src={location.image}
                           alt={location.name}
-                          className="w-full h-full object-cover rounded-l-lg"
+                          category={location.category}
+                          sizes="96px"
+                          className="object-cover rounded-l-lg"
                         />
                       </div>
                       <div className="flex-1 p-4">

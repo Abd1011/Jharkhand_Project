@@ -40,8 +40,8 @@ const sampleItineraries = [
     duration: '5 Days',
     difficulty: 'Easy',
     price: '₹15,000',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-    highlights: ['Netarhat Hill Station', 'Betalghat Waterfall', 'Hazaribagh Wildlife', 'Local Tribal Villages'],
+    image: '/images/destinations/netarhat.jpg',
+    highlights: ['Netarhat Hill Station', 'Hirni Falls', 'Hazaribagh Wildlife', 'Local Tribal Villages'],
     isPopular: true
   },
   {
@@ -50,7 +50,7 @@ const sampleItineraries = [
     duration: '7 Days',
     difficulty: 'Medium',
     price: '₹22,000',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: '/images/destinations/deoghar.jpg',
     highlights: ['Ancient Temples', 'Tribal Museums', 'Artisan Workshops', 'Cultural Performances'],
     isPopular: false
   },
@@ -60,7 +60,7 @@ const sampleItineraries = [
     duration: '4 Days',
     difficulty: 'Hard',
     price: '₹18,500',
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    image: '/images/destinations/patratu-valley.jpg',
     highlights: ['Rock Climbing', 'Trekking', 'Wildlife Safari', 'Camping'],
     isPopular: true
   }

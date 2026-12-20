@@ -1,15 +1,15 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import Link from '@/components/ui/Link'
+import { DestinationImage } from '@/components/ui/DestinationImage'
 import { MapPin, Clock, Users, Heart, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { getDestinationByName, type Destination } from '@/lib/data/destinations'
 
 const nearbyDestinationNames = [
   'Netarhat',
-  'Betalghat Waterfall',
+  'Hirni Falls',
   'Hazaribagh National Park',
   'Jagannath Temple',
   'Dassam Falls',
@@ -55,10 +55,11 @@ export function DestinationsList() {
             <div className="flex">
               {/* Image */}
               <div className="w-24 h-24 relative flex-shrink-0">
-                <Image
+                <DestinationImage
                   src={destination.image}
                   alt={destination.name}
-                  fill
+                  category={destination.category}
+                  sizes="96px"
                   className="object-cover rounded-l-lg group-hover:scale-105 transition-transform duration-300"
                 />
                 {destination.isPopular && (

@@ -212,11 +212,9 @@ export function LatestStories() {
                 {/* Meta */}
                 <div className="flex items-center justify-between text-sm text-neutral-500 mb-4">
                   <div className="flex items-center space-x-2">
-                    <img
-                      src={post.authorImage}
-                      alt={post.author}
-                      className="w-6 h-6 rounded-full"
-                    />
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+                      <User className="h-3.5 w-3.5" />
+                    </span>
                     <span>{post.author}</span>
                   </div>
                   <div className="flex items-center space-x-1">

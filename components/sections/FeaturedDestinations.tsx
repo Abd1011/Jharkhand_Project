@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import Link from '@/components/ui/Link'
+import { DestinationImage } from '@/components/ui/DestinationImage'
 import { useTranslations } from 'next-intl'
 import { MapPin, Clock, Users, ArrowRight, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -81,10 +81,11 @@ export function FeaturedDestinations() {
             >
               {/* Image */}
               <div className="relative h-64 overflow-hidden">
-                <Image
+                <DestinationImage
                   src={destination.image}
                   alt={destination.name}
-                  fill
+                  category={destination.category}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

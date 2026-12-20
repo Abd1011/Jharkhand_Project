@@ -12,7 +12,7 @@ const tourPackages = [
     price: 15000,
     groupSize: '2-6 people',
     description: 'Explore pristine natural beauty and tribal culture',
-    highlights: ['Netarhat Hill Station', 'Betalghat Waterfall', 'Hazaribagh Wildlife', 'Tribal Villages']
+    highlights: ['Netarhat Hill Station', 'Hirni Falls', 'Hazaribagh Wildlife', 'Tribal Villages']
   },
   {
     id: 'cultural-heritage',

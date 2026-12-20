@@ -19,21 +19,21 @@ const popularPackages = [
     name: 'Jharkhand Nature Trail',
     duration: '5 Days',
     price: '₹15,000',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    highlights: ['Netarhat Hill Station', 'Betalghat Waterfall', 'Wildlife Safari']
+    image: '/images/destinations/netarhat.jpg',
+    highlights: ['Netarhat Hill Station', 'Hirni Falls', 'Wildlife Safari']
   },
   {
     name: 'Cultural Heritage Tour',
     duration: '7 Days',
     price: '₹22,000',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    image: '/images/destinations/deoghar.jpg',
     highlights: ['Deoghar Temples', 'Artisan Workshops', 'Cultural Performances']
   },
   {
     name: 'Adventure Expedition',
     duration: '4 Days',
     price: '₹18,500',
-    image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    image: '/images/destinations/hundru-falls.jpg',
     highlights: ['Rock Climbing', 'Trekking', 'Wildlife Safari', 'Camping']
   }
 ]

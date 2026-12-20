@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
+import { DestinationImage } from '@/components/ui/DestinationImage'
 import Link from '@/components/ui/Link'
 import { MapPin, Clock, Users, Heart, ArrowRight, Filter } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -222,10 +222,11 @@ export function DestinationsGrid() {
                 ? 'h-64' 
                 : 'w-48 h-32 flex-shrink-0'
             }`}>
-              <Image
+              <DestinationImage
                 src={destination.image}
                 alt={destination.name}
-                fill
+                category={destination.category}
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

@@ -7,7 +7,7 @@ import { getDestinationByName, type Destination } from '@/lib/data/destinations'
 
 const mapDestinationNames = [
   'Netarhat',
-  'Betalghat Waterfall',
+  'Hirni Falls',
   'Hazaribagh National Park',
   'Jagannath Temple',
   'Dassam Falls',
